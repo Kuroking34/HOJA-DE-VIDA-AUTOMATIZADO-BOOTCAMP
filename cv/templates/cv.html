@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Hoja de Vida{% endblock %}
+{% block content %}
+
+<div class="cv-wrapper">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <aside class="cv-left">
+
+        {% if perfil.foto_perfil %}
+        <div class="foto-perfil-wrapper">
+            <img src="{{ perfil.foto_perfil.url }}" alt="Foto de perfil">
+        </div>
+        {% endif %}
+
+        <h1>Hoja de Vida</h1>
+        <h2>{{ perfil.nombres }} {{ perfil.apellidos }}</h2>
+
+        {% if perfil.descripcionperfil %}
+            <p class="perfil-desc">{{ perfil.descripcionperfil }}</p>
+        {% endif %}
+
+        <hr>
+
+        <h3>Datos personales</h3>
+        <ul>
+            {% if perfil.nacionalidad %}<li><strong>Nacionalidad:</strong> {{ perfil.nacionalidad }}</li>{% endif %}
+            {% if perfil.lugarnacimiento %}<li><strong>Nacimiento:</strong> {{ perfil.lugarnacimiento }}</li>{% endif %}
+            {% if perfil.fechanacimiento %}<li><strong>Fecha:</strong> {{ perfil.fechanacimiento }}</li>{% endif %}
+            {% if perfil.numerocedula %}<li><strong>Cédula:</strong> {{ perfil.numerocedula }}</li>{% endif %}
+            {% if perfil.sexo %}<li><strong>Sexo:</strong> {{ perfil.sexo }}</li>{% endif %}
+            {% if perfil.estadocivil %}<li><strong>Estado civil:</strong> {{ perfil.estadocivil }}</li>{% endif %}
+            {% if perfil.licenciaconducir %}<li><strong>Licencia:</strong> {{ perfil.licenciaconducir }}</li>{% endif %}
+            {% if perfil.telefonoconvencional %}<li><strong>Teléfono:</strong> {{ perfil.telefonoconvencional }}</li>{% endif %}
+            {% if perfil.direcciondomiciliaria %}<li><strong>Dirección:</strong> {{ perfil.direcciondomiciliaria }}</li>{% endif %}
+            {% if perfil.sitioweb %}<li><strong>Sitio web:</strong> {{ perfil.sitioweb }}</li>{% endif %}
+        </ul>
+
+    </aside>
+
+    <!-- COLUMNA DERECHA -->
+    <main class="cv-right">
+
+        <!-- EXPERIENCIA LABORAL -->
+        {% if experiencias %}
+        <section>
+            <h3>Experiencia laboral</h3>
+            {% for exp in experiencias %}
+            <div class="item">
+                {% if exp.cargodesempenado %}<strong>{{ exp.cargodesempenado }}</strong>{% endif %}
+                {% if exp.nombrempresa %}<span>{{ exp.nombrempresa }}</span>{% endif %}
+                {% if exp.lugarempresa %}<span>{{ exp.lugarempresa }}</span>{% endif %}
+
+                {% if exp.emailempresa %}<span>Email: {{ exp.emailempresa }}</span>{% endif %}
+                {% if exp.telefonocontactoempresarial %}<span>Teléfono: {{ exp.telefonocontactoempresarial }}</span>{% endif %}
+                {% if exp.nombrecontactoempresarial %}<span>Contacto: {{ exp.nombrecontactoempresarial }}</span>{% endif %}
+
+                {% if exp.sitiowebempresa %}
+                <span>
+                    <a href="https://{{ exp.sitiowebempresa }}" target="_blank" class="link-gris">
+                        Sitio web de la empresa
+                    </a>
+                </span>
+                {% endif %}
+
+                {% if exp.fechainiciogestion or exp.fechafingestion %}
+                <span>{{ exp.fechainiciogestion }} — {{ exp.fechafingestion }}</span>
+                {% endif %}
+
+                {% if exp.descripcionfunciones %}<p>{{ exp.descripcionfunciones }}</p>{% endif %}
+
+                {% if exp.rutacertificado %}
+                <a href="{{ exp.rutacertificado }}" target="_blank" class="btn-certificado">
+                    Ver certificado
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- CURSOS -->
+        {% if cursos %}
+        <section>
+            <h3>Cursos</h3>
+            {% for c in cursos %}
+            <div class="item">
+                {% if c.nombrecurso %}<strong>{{ c.nombrecurso }}</strong>{% endif %}
+                {% if c.entidadpatrocinadora %}<span>{{ c.entidadpatrocinadora }}</span>{% endif %}
+                {% if c.totalhoras %}<span>Horas: {{ c.totalhoras }}</span>{% endif %}
+                {% if c.fechainicio or c.fechafin %}
+                <span>{{ c.fechainicio }} — {{ c.fechafin }}</span>
+                {% endif %}
+                {% if c.descripcioncurso %}<p>{{ c.descripcioncurso }}</p>{% endif %}
+
+                {% if c.rutacertificado %}
+                <a href="{{ c.rutacertificado }}" target="_blank" class="btn-certificado">
+                    Ver certificado
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- RECONOCIMIENTOS -->
+        {% if reconocimientos %}
+        <section>
+            <h3>Reconocimientos</h3>
+            {% for r in reconocimientos %}
+            <div class="item">
+                {% if r.tiporeconocimiento %}<strong>{{ r.tiporeconocimiento }}</strong>{% endif %}
+                {% if r.entidadpatrocinadora %}<span>{{ r.entidadpatrocinadora }}</span>{% endif %}
+                {% if r.fechareconocimiento %}<span>{{ r.fechareconocimiento }}</span>{% endif %}
+                {% if r.descripcionreconocimiento %}<p>{{ r.descripcionreconocimiento }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- PRODUCTOS ACADÉMICOS -->
+        {% if productos_academicos %}
+        <section>
+            <h3>Productos académicos</h3>
+            {% for p in productos_academicos %}
+            <div class="item">
+                {% if p.nombrerecurso %}<strong>{{ p.nombrerecurso }}</strong>{% endif %}
+                {% if p.clasificador %}<span>{{ p.clasificador }}</span>{% endif %}
+                {% if p.descripcion %}<p>{{ p.descripcion }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- PRODUCTOS LABORALES -->
+        {% if productos_laborales %}
+        <section>
+            <h3>Productos laborales</h3>
+            {% for p in productos_laborales %}
+            <div class="item">
+                {% if p.nombreproducto %}<strong>{{ p.nombreproducto }}</strong>{% endif %}
+                {% if p.fechaproducto %}<span>{{ p.fechaproducto }}</span>{% endif %}
+                {% if p.descripcion %}<p>{{ p.descripcion }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+    </main>
+</div>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle del perfil{% endblock %}
+
+{% block content %}
+<h2>{{ perfil.nombres }} {{ perfil.apellidos }}</h2>
+
+<p><strong>Nacionalidad:</strong> {{ perfil.nacionalidad }}</p>
+
+<a href="{% url 'cv_perfil' perfil.idperfil %}">
+    Ver CV completo
+</a>
+{% endblock %}
