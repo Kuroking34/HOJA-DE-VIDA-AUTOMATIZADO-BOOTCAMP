@@ -25,14 +25,16 @@
         <h3>Datos personales</h3>
         <ul>
             {% if perfil.nacionalidad %}<li><strong>Nacionalidad:</strong> {{ perfil.nacionalidad }}</li>{% endif %}
-            {% if perfil.lugarnacimiento %}<li><strong>Nacimiento:</strong> {{ perfil.lugarnacimiento }}</li>{% endif %}
-            {% if perfil.fechanacimiento %}<li><strong>Fecha:</strong> {{ perfil.fechanacimiento }}</li>{% endif %}
+            {% if perfil.lugarnacimiento %}<li><strong>Lugar de nacimiento:</strong> {{ perfil.lugarnacimiento }}</li>{% endif %}
+            {% if perfil.fechanacimiento %}<li><strong>Fecha de nacimiento:</strong> {{ perfil.fechanacimiento|date:"d/m/Y" }}</li>{% endif %}
             {% if perfil.numerocedula %}<li><strong>Cédula:</strong> {{ perfil.numerocedula }}</li>{% endif %}
             {% if perfil.sexo %}<li><strong>Sexo:</strong> {{ perfil.sexo }}</li>{% endif %}
             {% if perfil.estadocivil %}<li><strong>Estado civil:</strong> {{ perfil.estadocivil }}</li>{% endif %}
-            {% if perfil.licenciaconducir %}<li><strong>Licencia:</strong> {{ perfil.licenciaconducir }}</li>{% endif %}
+            {% if perfil.licenciaconducir %}<li><strong>Licencia de conducir:</strong> {{ perfil.licenciaconducir }}</li>{% endif %}
             {% if perfil.telefonoconvencional %}<li><strong>Teléfono:</strong> {{ perfil.telefonoconvencional }}</li>{% endif %}
-            {% if perfil.direcciondomiciliaria %}<li><strong>Dirección:</strong> {{ perfil.direcciondomiciliaria }}</li>{% endif %}
+            {% if perfil.telefonofijo %}<li><strong>Teléfono fijo:</strong> {{ perfil.telefonofijo }}</li>{% endif %}
+            {% if perfil.direcciontrabajo %}<li><strong>Dirección trabajo:</strong> {{ perfil.direcciontrabajo }}</li>{% endif %}
+            {% if perfil.direcciondomiciliaria %}<li><strong>Dirección domiciliaria:</strong> {{ perfil.direcciondomiciliaria }}</li>{% endif %}
             {% if perfil.sitioweb %}<li><strong>Sitio web:</strong> {{ perfil.sitioweb }}</li>{% endif %}
         </ul>
 
@@ -47,33 +49,16 @@
             <h3>Experiencia laboral</h3>
             {% for exp in experiencias %}
             <div class="item">
-                {% if exp.cargodesempenado %}<strong>{{ exp.cargodesempenado }}</strong>{% endif %}
-                {% if exp.nombrempresa %}<span>{{ exp.nombrempresa }}</span>{% endif %}
-                {% if exp.lugarempresa %}<span>{{ exp.lugarempresa }}</span>{% endif %}
-
-                {% if exp.emailempresa %}<span>Email: {{ exp.emailempresa }}</span>{% endif %}
-                {% if exp.telefonocontactoempresarial %}<span>Teléfono: {{ exp.telefonocontactoempresarial }}</span>{% endif %}
-                {% if exp.nombrecontactoempresarial %}<span>Contacto: {{ exp.nombrecontactoempresarial }}</span>{% endif %}
-
-                {% if exp.sitiowebempresa %}
-                <span>
-                    <a href="https://{{ exp.sitiowebempresa }}" target="_blank" class="link-gris">
-                        Sitio web de la empresa
-                    </a>
-                </span>
-                {% endif %}
-
-                {% if exp.fechainiciogestion or exp.fechafingestion %}
-                <span>{{ exp.fechainiciogestion }} — {{ exp.fechafingestion }}</span>
-                {% endif %}
-
-                {% if exp.descripcionfunciones %}<p>{{ exp.descripcionfunciones }}</p>{% endif %}
-
-                {% if exp.rutacertificado %}
-                <a href="{{ exp.rutacertificado }}" target="_blank" class="btn-certificado">
-                    Ver certificado
-                </a>
-                {% endif %}
+                {% if exp.cargodesempenado %}<strong>Cargo:</strong> <span>{{ exp.cargodesempenado }}</span>{% endif %}
+                {% if exp.nombrempresa %}<strong>Empresa:</strong> <span>{{ exp.nombrempresa }}</span>{% endif %}
+                {% if exp.lugarempresa %}<strong>Lugar:</strong> <span>{{ exp.lugarempresa }}</span>{% endif %}
+                {% if exp.emailempresa %}<strong>Email:</strong> <span>{{ exp.emailempresa }}</span>{% endif %}
+                {% if exp.telefonocontactoempresarial %}<strong>Teléfono contacto:</strong> <span>{{ exp.telefonocontactoempresarial }}</span>{% endif %}
+                {% if exp.nombrecontactoempresarial %}<strong>Contacto:</strong> <span>{{ exp.nombrecontactoempresarial }}</span>{% endif %}
+                {% if exp.sitiowebempresa %}<strong>Sitio web:</strong> <a href="https://{{ exp.sitiowebempresa }}" target="_blank" class="link-gris">{{ exp.sitiowebempresa }}</a>{% endif %}
+                {% if exp.fechainiciogestion or exp.fechafingestion %}<strong>Periodo:</strong> <span>{{ exp.fechainiciogestion|date:"d/m/Y" }} — {{ exp.fechafingestion|date:"d/m/Y" }}</span>{% endif %}
+                {% if exp.descripcionfunciones %}<strong>Funciones:</strong> <p>{{ exp.descripcionfunciones }}</p>{% endif %}
+                {% if exp.rutacertificado %}<a href="{{ exp.rutacertificado }}" target="_blank" class="btn-certificado">Ver certificado</a>{% endif %}
             </div>
             {% endfor %}
         </section>
@@ -85,19 +70,15 @@
             <h3>Cursos</h3>
             {% for c in cursos %}
             <div class="item">
-                {% if c.nombrecurso %}<strong>{{ c.nombrecurso }}</strong>{% endif %}
-                {% if c.entidadpatrocinadora %}<span>{{ c.entidadpatrocinadora }}</span>{% endif %}
-                {% if c.totalhoras %}<span>Horas: {{ c.totalhoras }}</span>{% endif %}
-                {% if c.fechainicio or c.fechafin %}
-                <span>{{ c.fechainicio }} — {{ c.fechafin }}</span>
-                {% endif %}
-                {% if c.descripcioncurso %}<p>{{ c.descripcioncurso }}</p>{% endif %}
-
-                {% if c.rutacertificado %}
-                <a href="{{ c.rutacertificado }}" target="_blank" class="btn-certificado">
-                    Ver certificado
-                </a>
-                {% endif %}
+                {% if c.nombrecurso %}<strong>Curso:</strong> <span>{{ c.nombrecurso }}</span>{% endif %}
+                {% if c.entidadpatrocinadora %}<strong>Entidad patrocinadora:</strong> <span>{{ c.entidadpatrocinadora }}</span>{% endif %}
+                {% if c.nombrecontactoauspicia %}<strong>Nombre contacto que auspicia:</strong> <span>{{ c.nombrecontactoauspicia }}</span>{% endif %}
+                {% if c.telefonocontactoauspicia %}<strong>Teléfono contacto que auspicia:</strong> <span>{{ c.telefonocontactoauspicia }}</span>{% endif %}
+                {% if c.emailempresapatrocinadora %}<strong>Email contacto:</strong> <span>{{ c.emailempresapatrocinadora }}</span>{% endif %}
+                {% if c.totalhoras %}<strong>Total horas:</strong> <span>{{ c.totalhoras }}</span>{% endif %}
+                {% if c.fechainicio or c.fechafin %}<strong>Fechas:</strong> <span>{{ c.fechainicio|date:"d/m/Y" }} — {{ c.fechafin|date:"d/m/Y" }}</span>{% endif %}
+                {% if c.descripcioncurso %}<strong>Descripción:</strong> <p>{{ c.descripcioncurso }}</p>{% endif %}
+                {% if c.rutacertificado %}<a href="{{ c.rutacertificado }}" target="_blank" class="btn-certificado">Ver certificado</a>{% endif %}
             </div>
             {% endfor %}
         </section>
@@ -109,10 +90,13 @@
             <h3>Reconocimientos</h3>
             {% for r in reconocimientos %}
             <div class="item">
-                {% if r.tiporeconocimiento %}<strong>{{ r.tiporeconocimiento }}</strong>{% endif %}
-                {% if r.entidadpatrocinadora %}<span>{{ r.entidadpatrocinadora }}</span>{% endif %}
-                {% if r.fechareconocimiento %}<span>{{ r.fechareconocimiento }}</span>{% endif %}
-                {% if r.descripcionreconocimiento %}<p>{{ r.descripcionreconocimiento }}</p>{% endif %}
+                {% if r.tiporeconocimiento %}<strong>Tipo:</strong> <span>{{ r.tiporeconocimiento }}</span>{% endif %}
+                {% if r.entidadpatrocinadora %}<strong>Entidad patrocinadora:</strong> <span>{{ r.entidadpatrocinadora }}</span>{% endif %}
+                {% if r.nombrecontactoauspicia %}<strong>Nombre contacto:</strong> <span>{{ r.nombrecontactoauspicia }}</span>{% endif %}
+                {% if r.telefonocontactoauspicia %}<strong>Teléfono contacto:</strong> <span>{{ r.telefonocontactoauspicia }}</span>{% endif %}
+                {% if r.fechareconocimiento %}<strong>Fecha:</strong> <span>{{ r.fechareconocimiento|date:"d/m/Y" }}</span>{% endif %}
+                {% if r.descripcionreconocimiento %}<strong>Descripción:</strong> <p>{{ r.descripcionreconocimiento }}</p>{% endif %}
+                {% if r.rutacertificado %}<a href="{{ r.rutacertificado }}" target="_blank" class="btn-certificado">Ver certificado</a>{% endif %}
             </div>
             {% endfor %}
         </section>
@@ -124,9 +108,9 @@
             <h3>Productos académicos</h3>
             {% for p in productos_academicos %}
             <div class="item">
-                {% if p.nombrerecurso %}<strong>{{ p.nombrerecurso }}</strong>{% endif %}
-                {% if p.clasificador %}<span>{{ p.clasificador }}</span>{% endif %}
-                {% if p.descripcion %}<p>{{ p.descripcion }}</p>{% endif %}
+                {% if p.nombrerecurso %}<strong>Nombre recurso:</strong> <span>{{ p.nombrerecurso }}</span>{% endif %}
+                {% if p.clasificador %}<strong>Clasificador:</strong> <span>{{ p.clasificador }}</span>{% endif %}
+                {% if p.descripcion %}<strong>Descripción:</strong> <p>{{ p.descripcion }}</p>{% endif %}
             </div>
             {% endfor %}
         </section>
@@ -138,9 +122,9 @@
             <h3>Productos laborales</h3>
             {% for p in productos_laborales %}
             <div class="item">
-                {% if p.nombreproducto %}<strong>{{ p.nombreproducto }}</strong>{% endif %}
-                {% if p.fechaproducto %}<span>{{ p.fechaproducto }}</span>{% endif %}
-                {% if p.descripcion %}<p>{{ p.descripcion }}</p>{% endif %}
+                {% if p.nombreproducto %}<strong>Nombre producto:</strong> <span>{{ p.nombreproducto }}</span>{% endif %}
+                {% if p.fechaproducto %}<strong>Fecha:</strong> <span>{{ p.fechaproducto|date:"d/m/Y" }}</span>{% endif %}
+                {% if p.descripcion %}<strong>Descripción:</strong> <p>{{ p.descripcion }}</p>{% endif %}
             </div>
             {% endfor %}
         </section>
