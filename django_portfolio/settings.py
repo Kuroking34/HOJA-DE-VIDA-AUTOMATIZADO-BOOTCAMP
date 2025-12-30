@@ -15,6 +15,10 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     ".azurewebsites.net",
 ]
+# Agregar esto para que Azure permita POST requests (CSRF)
+CSRF_TRUSTED_ORIGINS = [
+    "https://hojadevida-bootcamp-romau-c4ayawcwaefqekge.centralus-01.azurewebsites.net"
+]
 
 # =====================
 # APPS
