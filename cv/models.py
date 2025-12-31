@@ -9,7 +9,7 @@ class Datospersonales(models.Model):
         blank=True,
         null=True
     )
-    perfilactivo = models.BooleanField(default=True)
+    perfilactivo = models.BooleanField(default=False)
     apellidos = models.CharField(max_length=60, blank=True, null=True)
     nombres = models.CharField(max_length=60, blank=True, null=True)
     nacionalidad = models.CharField(max_length=20, blank=True, null=True)
@@ -27,6 +27,12 @@ class Datospersonales(models.Model):
 
     class Meta:
         db_table = 'DATOSPERSONALES'
+
+    # 🔥 ESTO ES LO NUEVO (CLAVE)
+    def save(self, *args, **kwargs):
+        if self.perfilactivo:
+            Datospersonales.objects.exclude(pk=self.pk).update(perfilactivo=False)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.nombres} {self.apellidos}"

@@ -4,7 +4,7 @@ from .models import Datospersonales
 
 def cv_automatico(request):
 
-    perfil = Datospersonales.objects.first()
+    perfil = Datospersonales.objects.filter(perfilactivo=True).first()
 
     if not perfil:
         return render(request, "cv.html", {"perfil": None})

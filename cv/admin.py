@@ -78,6 +78,7 @@ class ProductosacademicosForm(forms.ModelForm):
 class DatospersonalesAdmin(admin.ModelAdmin):
     form = DatospersonalesForm
     list_display = ('nombres', 'apellidos', 'perfilactivo')
+    list_editable = ('perfilactivo',)
     list_filter = ('perfilactivo',)
     search_fields = ('nombres', 'apellidos', 'numerocedula')
 
