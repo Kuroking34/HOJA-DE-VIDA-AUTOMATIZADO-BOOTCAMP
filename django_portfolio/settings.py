@@ -10,16 +10,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =====================
 # SEGURIDAD
 # =====================
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+# SECRET_KEY desde variable de entorno, clave por defecto para dev
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-para-desarrollo")
 
-DEBUG = os.getenv("DEBUG", "1") == "1"
+# DEBUG = False en producción
+DEBUG = os.getenv("DEBUG", "0") == "1"
 
+# Hosts permitidos
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    ".azurewebsites.net",
+    ".azurewebsites.net",  # permite tu dominio de Azure
 ]
 
+# CSRF Trusted Origins
 CSRF_TRUSTED_ORIGINS = [
     "https://*.azurewebsites.net",
 ]
@@ -43,7 +47,7 @@ INSTALLED_APPS = [
 # =====================
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # sirve estáticos en prod
 
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -79,13 +83,13 @@ TEMPLATES = [
 ]
 
 # =====================
-# DATABASES (LOCAL + AZURE)
+# DATABASES (Postgres en Azure)
 # =====================
 DATABASES = {
     "default": dj_database_url.config(
         default=os.getenv(
             "DATABASE_URL",
-            f"postgresql://roberth:Salchipapa123@cv-roberth.postgres.database.azure.com:5432/postgres?sslmode=require"
+            "postgresql://roberth:Salchipapa123@cv-roberth.postgres.database.azure.com:5432/postgres?sslmode=require"
         ),
         conn_max_age=600,
         ssl_require=True,
