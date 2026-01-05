@@ -21,7 +21,7 @@ body {
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    position: relative; /* necesario para el botón administrar */
+    position: relative;
 }
 
 /* IZQUIERDA */
@@ -31,22 +31,24 @@ body {
     padding: 30px;
 }
 
-/* FOTO PERFIL */
+/* FOTO PERFIL (FIX DEFINITIVO) */
 .foto-perfil-wrapper {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.foto-perfil-wrapper img {
     width: 140px;
     height: 140px;
-    object-fit: cover;
+    margin: 0 auto 20px;
     border-radius: 50%;
+    overflow: hidden;
     border: 4px solid #ffffff;
 }
 
-/* MEJORA TEXTO COLUMNA IZQUIERDA */
+.foto-perfil-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* TEXTO COLUMNA IZQUIERDA */
 .cv-left h1 {
     font-size: 22px;
     margin-bottom: 6px;
@@ -83,7 +85,7 @@ body {
 
 /* DERECHA */
 .cv-right {
-    padding: 80px 40px 35px 40px; /* 👈 espacio arriba para que no choque con el botón */
+    padding: 80px 40px 35px 40px;
 }
 
 .cv-right h3 {
