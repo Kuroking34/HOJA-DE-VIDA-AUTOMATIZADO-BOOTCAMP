@@ -1,6 +1,7 @@
-Django==5.2.9
-gunicorn
-psycopg2-binary
-pillow
-whitenoise
+Django>=4.0
 dj-database-url
+psycopg2-binary
+python-dotenv
+whitenoise
+azure-storage-blob
+django-storages
