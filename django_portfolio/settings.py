@@ -16,9 +16,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =====================
 # SEGURIDAD
 # =====================
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")  # clave secreta en Azure
-
-DEBUG = os.getenv("DEBUG", "0") == "1"  # DEBUG=1 en local, DEBUG=0 en Azure
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+DEBUG = os.getenv("DEBUG", "1") == "1"  # DEBUG=1 en local
 
 ALLOWED_HOSTS = os.getenv(
     "ALLOWED_HOSTS",
@@ -51,7 +50,7 @@ INSTALLED_APPS = [
 # =====================
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # servir static files
+    "whitenoise.middleware.WhiteNoiseMiddleware",
 
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -87,7 +86,7 @@ TEMPLATES = [
 ]
 
 # =====================
-# DATABASES (PostgreSQL)
+# DATABASES
 # =====================
 DATABASES = {
     "default": dj_database_url.config(
@@ -126,14 +125,22 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # =====================
-# MEDIA FILES (Azure Blob Storage)
+# MEDIA FILES
 # =====================
-DEFAULT_FILE_STORAGE = "storages.backends.azure_storage.AzureStorage"
-AZURE_ACCOUNT_NAME = os.getenv("AZURE_ACCOUNT_NAME", "mediaromau123")
-AZURE_ACCOUNT_KEY = os.getenv("AZURE_ACCOUNT_KEY", "")  # poner la llave en .env o en Azure
+# Variables de Azure
+AZURE_ACCOUNT_NAME = os.getenv("AZURE_ACCOUNT_NAME")
+AZURE_ACCOUNT_KEY = os.getenv("AZURE_ACCOUNT_KEY")
 AZURE_CONTAINER = os.getenv("AZURE_CONTAINER", "media")
 
-MEDIA_URL = f"https://{AZURE_ACCOUNT_NAME}.blob.core.windows.net/{AZURE_CONTAINER}/"
+if DEBUG:
+    # Local: almacenamiento en carpeta media
+    MEDIA_URL = "/media/"
+    MEDIA_ROOT = BASE_DIR / "media"
+    DEFAULT_FILE_STORAGE = "django.core.files.storage.FileSystemStorage"
+else:
+    # Producción: almacenamiento en Azure Blob Storage
+    DEFAULT_FILE_STORAGE = "storages.backends.azure_storage.AzureStorage"
+    MEDIA_URL = f"https://{AZURE_ACCOUNT_NAME}.blob.core.windows.net/{AZURE_CONTAINER}/"
 
 # =====================
 # DEFAULT
