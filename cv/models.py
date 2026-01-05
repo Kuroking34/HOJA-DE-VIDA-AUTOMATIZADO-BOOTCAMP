@@ -28,11 +28,12 @@ class Datospersonales(models.Model):
     class Meta:
         db_table = 'DATOSPERSONALES'
 
-    # 🔥 ESTO ES LO NUEVO (CLAVE)
+    # ✅ CORRECCIÓN SEGURA PARA POSTGRESQL / AZURE
     def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
         if self.perfilactivo:
             Datospersonales.objects.exclude(pk=self.pk).update(perfilactivo=False)
-        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.nombres} {self.apellidos}"

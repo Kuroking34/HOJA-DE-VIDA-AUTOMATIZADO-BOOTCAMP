@@ -6,3 +6,4 @@ python-dotenv
 whitenoise
 django-storages[azure]
 azure-storage-blob
+Pillow
