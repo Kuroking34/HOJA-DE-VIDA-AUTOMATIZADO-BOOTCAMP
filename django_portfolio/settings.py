@@ -1,6 +1,13 @@
 from pathlib import Path
 import os
 import dj_database_url
+from dotenv import load_dotenv
+
+# =====================
+# CARGAR VARIABLES DE ENTORNO
+# =====================
+# Carga variables de .env en desarrollo local
+load_dotenv()
 
 # =====================
 # BASE
@@ -10,22 +17,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =====================
 # SEGURIDAD
 # =====================
-# SECRET_KEY desde variable de entorno, clave por defecto para dev
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-para-desarrollo")
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")  # usar clave de Azure en producción
 
-# DEBUG = False en producción
-DEBUG = os.getenv("DEBUG", "0") == "1"
+DEBUG = os.getenv("DEBUG", "0") == "1"  # DEBUG=1 en local, DEBUG=0 en Azure
 
-# Hosts permitidos
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    ".azurewebsites.net",  # permite tu dominio de Azure
-]
+ALLOWED_HOSTS = os.getenv(
+    "ALLOWED_HOSTS", "localhost,127.0.0.1,.azurewebsites.net"
+).split(",")
 
-# CSRF Trusted Origins
 CSRF_TRUSTED_ORIGINS = [
-    "https://*.azurewebsites.net",
+    f"https://{host.strip()}" for host in ALLOWED_HOSTS if host not in ["localhost", "127.0.0.1"]
 ]
 
 # =====================
@@ -39,7 +40,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    "cv",  # tu app
+    "cv",          # tu app
+    "storages",    # Azure Storage
 ]
 
 # =====================
@@ -47,7 +49,7 @@ INSTALLED_APPS = [
 # =====================
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # sirve estáticos en prod
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # Para servir static files
 
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -83,7 +85,7 @@ TEMPLATES = [
 ]
 
 # =====================
-# DATABASES (Postgres en Azure)
+# DATABASES
 # =====================
 DATABASES = {
     "default": dj_database_url.config(
@@ -107,7 +109,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # =====================
-# INTERNATIONALIZATION
+# INTERNACIONALIZACIÓN
 # =====================
 LANGUAGE_CODE = "es-es"
 TIME_ZONE = "UTC"
@@ -122,10 +124,14 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # =====================
-# MEDIA FILES
+# MEDIA FILES (Azure Blob Storage)
 # =====================
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+DEFAULT_FILE_STORAGE = "storages.backends.azure_storage.AzureStorage"
+AZURE_ACCOUNT_NAME = os.getenv("AZURE_ACCOUNT_NAME", "mediaromau123")
+AZURE_ACCOUNT_KEY = os.getenv("AZURE_ACCOUNT_KEY", "")  # poner la llave en .env o en Azure
+AZURE_CONTAINER = os.getenv("AZURE_CONTAINER", "media")
+
+MEDIA_URL = f"https://{AZURE_ACCOUNT_NAME}.blob.core.windows.net/{AZURE_CONTAINER}/"
 
 # =====================
 # DEFAULT
