@@ -1,7 +1,8 @@
-Django>=4.0
-dj-database-url
+Django>=4.2
+gunicorn
 psycopg2-binary
+dj-database-url
 python-dotenv
 whitenoise
+django-storages[azure]
 azure-storage-blob
-django-storages
