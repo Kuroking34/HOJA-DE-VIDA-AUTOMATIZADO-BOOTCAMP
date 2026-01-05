@@ -6,8 +6,7 @@ from dotenv import load_dotenv
 # =====================
 # CARGAR VARIABLES DE ENTORNO
 # =====================
-# Carga variables de .env en desarrollo local
-load_dotenv()
+load_dotenv()  # Solo para desarrollo local
 
 # =====================
 # BASE
@@ -17,12 +16,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =====================
 # SEGURIDAD
 # =====================
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")  # usar clave de Azure en producción
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+DEBUG = os.getenv("DEBUG", "0") == "1"
 
-DEBUG = os.getenv("DEBUG", "0") == "1"  # DEBUG=1 en local, DEBUG=0 en Azure
-
+# =====================
+# HOSTS
+# =====================
 ALLOWED_HOSTS = os.getenv(
-    "ALLOWED_HOSTS", "localhost,127.0.0.1,.azurewebsites.net"
+    "ALLOWED_HOSTS", "localhost,127.0.0.1,HojaDeVida-Bootcamp-romau.azurewebsites.net"
 ).split(",")
 
 CSRF_TRUSTED_ORIGINS = [
@@ -39,9 +40,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
-    "cv",          # tu app
-    "storages",    # Azure Storage
+    "cv",
+    "storages",
 ]
 
 # =====================
@@ -49,8 +49,7 @@ INSTALLED_APPS = [
 # =====================
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # Para servir static files
-
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -85,7 +84,7 @@ TEMPLATES = [
 ]
 
 # =====================
-# DATABASES
+# DATABASE
 # =====================
 DATABASES = {
     "default": dj_database_url.config(
@@ -128,9 +127,8 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 # =====================
 DEFAULT_FILE_STORAGE = "storages.backends.azure_storage.AzureStorage"
 AZURE_ACCOUNT_NAME = os.getenv("AZURE_ACCOUNT_NAME", "mediaromau123")
-AZURE_ACCOUNT_KEY = os.getenv("AZURE_ACCOUNT_KEY", "")  # poner la llave en .env o en Azure
+AZURE_ACCOUNT_KEY = os.getenv("AZURE_ACCOUNT_KEY", "tu_llave_azure_aqui")
 AZURE_CONTAINER = os.getenv("AZURE_CONTAINER", "media")
-
 MEDIA_URL = f"https://{AZURE_ACCOUNT_NAME}.blob.core.windows.net/{AZURE_CONTAINER}/"
 
 # =====================
