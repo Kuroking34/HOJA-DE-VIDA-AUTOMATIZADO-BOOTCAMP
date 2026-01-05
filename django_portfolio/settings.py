@@ -3,21 +3,15 @@ import os
 import dj_database_url
 from dotenv import load_dotenv
 
-# =====================
-# CARGAR VARIABLES DE ENTORNO
-# =====================
-load_dotenv()  # carga variables desde .env en local
+load_dotenv()
 
-# =====================
-# BASE
-# =====================
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # =====================
 # SEGURIDAD
 # =====================
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
-DEBUG = os.getenv("DEBUG", "1") == "1"  # DEBUG=1 en local
+DEBUG = os.getenv("DEBUG", "1") == "1"
 
 ALLOWED_HOSTS = os.getenv(
     "ALLOWED_HOSTS",
@@ -25,8 +19,8 @@ ALLOWED_HOSTS = os.getenv(
 ).split(",")
 
 CSRF_TRUSTED_ORIGINS = [
-    f"https://{host.strip()}" 
-    for host in ALLOWED_HOSTS 
+    f"https://{host.strip()}"
+    for host in ALLOWED_HOSTS
     if host not in ["localhost", "127.0.0.1"]
 ]
 
@@ -41,9 +35,11 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    "cv",          # tu app
-    "storages",    # Azure Storage
+    "cv",
 ]
+
+if not DEBUG:
+    INSTALLED_APPS.append("storages")
 
 # =====================
 # MIDDLEWARE
@@ -60,9 +56,6 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# =====================
-# URLS / WSGI
-# =====================
 ROOT_URLCONF = "django_portfolio.urls"
 WSGI_APPLICATION = "django_portfolio.wsgi.application"
 
@@ -88,34 +81,23 @@ TEMPLATES = [
 # =====================
 # DATABASES
 # =====================
-DATABASES = {
-    "default": dj_database_url.config(
-        default=os.getenv(
-            "DATABASE_URL",
-            "postgresql://roberth:Salchipapa123@cv-roberth.postgres.database.azure.com:5432/postgres?sslmode=require"
-        ),
-        conn_max_age=600,
-        ssl_require=True,
-    )
-}
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# =====================
-# PASSWORD VALIDATION
-# =====================
-AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
-]
-
-# =====================
-# INTERNACIONALIZACIÓN
-# =====================
-LANGUAGE_CODE = "es-es"
-TIME_ZONE = "UTC"
-USE_I18N = True
-USE_TZ = True
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True,
+        )
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 # =====================
 # STATIC FILES
@@ -127,20 +109,17 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 # =====================
 # MEDIA FILES
 # =====================
-# Variables de Azure
-AZURE_ACCOUNT_NAME = os.getenv("AZURE_ACCOUNT_NAME")
-AZURE_ACCOUNT_KEY = os.getenv("AZURE_ACCOUNT_KEY")
-AZURE_CONTAINER = os.getenv("AZURE_CONTAINER", "media")
-
 if DEBUG:
-    # Local: almacenamiento en carpeta media
     MEDIA_URL = "/media/"
     MEDIA_ROOT = BASE_DIR / "media"
-    DEFAULT_FILE_STORAGE = "django.core.files.storage.FileSystemStorage"
 else:
-    # Producción: almacenamiento en Azure Blob Storage
+    AZURE_ACCOUNT_NAME = os.getenv("AZURE_ACCOUNT_NAME")
+    AZURE_ACCOUNT_KEY = os.getenv("AZURE_ACCOUNT_KEY")
+    AZURE_CONTAINER = os.getenv("AZURE_CONTAINER", "media")
+
     DEFAULT_FILE_STORAGE = "storages.backends.azure_storage.AzureStorage"
-    MEDIA_URL = f"https://{AZURE_ACCOUNT_NAME}.blob.core.windows.net/{AZURE_CONTAINER}/"
+    AZURE_CUSTOM_DOMAIN = f"{AZURE_ACCOUNT_NAME}.blob.core.windows.net"
+    MEDIA_URL = f"https://{AZURE_CUSTOM_DOMAIN}/{AZURE_CONTAINER}/"
 
 # =====================
 # DEFAULT
