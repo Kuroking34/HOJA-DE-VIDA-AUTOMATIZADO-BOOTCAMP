@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 # =====================
 # CARGAR VARIABLES DE ENTORNO
 # =====================
-load_dotenv()  # Solo usado en local, Azure usa sus propias variables
+load_dotenv()
 
 # =====================
 # BASE
@@ -16,19 +16,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =====================
 # SEGURIDAD
 # =====================
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")  # Cambiar en producción
-DEBUG = os.getenv("DEBUG", "0") == "1"  # DEBUG=1 local, 0 producción
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
 
-# Dominio exacto de Azure
+DEBUG = os.getenv("DEBUG", "0") == "1"  # DEBUG=1 en local
+
 ALLOWED_HOSTS = os.getenv(
     "ALLOWED_HOSTS",
-    "localhost,127.0.0.1,hojadevida-romau.azurewebsites.net"
+    "localhost,127.0.0.1,cv-roberth.azurewebsites.net"
 ).split(",")
 
-# CSRF y cookies seguras
-CSRF_TRUSTED_ORIGINS = [f"https://{host.strip()}" for host in ALLOWED_HOSTS if host not in ["localhost", "127.0.0.1"]]
-CSRF_COOKIE_SECURE = True
-SESSION_COOKIE_SECURE = True
+CSRF_TRUSTED_ORIGINS = [
+    f"https://{host.strip()}" 
+    for host in ALLOWED_HOSTS 
+    if host not in ["localhost", "127.0.0.1"]
+]
+
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
 
 # =====================
 # APPS
@@ -50,7 +54,8 @@ INSTALLED_APPS = [
 # =====================
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # Servir static files
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
