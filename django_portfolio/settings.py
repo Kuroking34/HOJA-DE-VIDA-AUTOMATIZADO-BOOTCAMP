@@ -35,7 +35,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    "cv",
+    "cv",  # tu app
 ]
 
 # =====================
@@ -83,9 +83,12 @@ TEMPLATES = [
 # =====================
 DATABASES = {
     "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        default=os.getenv(
+            "DATABASE_URL",
+            f"postgresql://roberth:Salchipapa123@cv-roberth.postgres.database.azure.com:5432/postgres?sslmode=require"
+        ),
         conn_max_age=600,
-        ssl_require=not DEBUG,
+        ssl_require=True,
     )
 }
 
