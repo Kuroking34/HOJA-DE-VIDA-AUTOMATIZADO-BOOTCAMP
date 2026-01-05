@@ -3,8 +3,14 @@ import os
 import dj_database_url
 from dotenv import load_dotenv
 
+# =====================
+# CARGAR VARIABLES DE ENTORNO
+# =====================
 load_dotenv()
 
+# =====================
+# BASE
+# =====================
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # =====================
@@ -56,6 +62,9 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# =====================
+# URLS / WSGI
+# =====================
 ROOT_URLCONF = "django_portfolio.urls"
 WSGI_APPLICATION = "django_portfolio.wsgi.application"
 
@@ -100,6 +109,24 @@ else:
     }
 
 # =====================
+# PASSWORD VALIDATION
+# =====================
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# =====================
+# INTERNACIONALIZACIÓN
+# =====================
+LANGUAGE_CODE = "es-es"
+TIME_ZONE = "UTC"
+USE_I18N = True
+USE_TZ = True
+
+# =====================
 # STATIC FILES
 # =====================
 STATIC_URL = "/static/"
@@ -118,6 +145,11 @@ else:
     AZURE_CONTAINER = os.getenv("AZURE_CONTAINER", "media")
 
     DEFAULT_FILE_STORAGE = "storages.backends.azure_storage.AzureStorage"
+
+    AZURE_LOCATION = ""
+    AZURE_OVERWRITE = False
+    AZURE_URL_EXPIRATION_SECS = None
+
     AZURE_CUSTOM_DOMAIN = f"{AZURE_ACCOUNT_NAME}.blob.core.windows.net"
     MEDIA_URL = f"https://{AZURE_CUSTOM_DOMAIN}/{AZURE_CONTAINER}/"
 
