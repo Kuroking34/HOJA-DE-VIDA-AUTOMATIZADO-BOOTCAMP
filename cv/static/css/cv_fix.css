@@ -161,12 +161,23 @@ a[href*="admin"]:hover {
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
+
     .cv-wrapper {
         grid-template-columns: 1fr;
+        margin: 10px;
+        border-radius: 10px;
+    }
+
+    .cv-left {
+        padding: 20px;
     }
 
     .cv-right {
-        padding: 30px;
+        padding: 25px 20px;
+    }
+
+    .foto-perfil-wrapper {
+        margin: 0 auto 15px;
     }
 
     a[href*="admin"] {
