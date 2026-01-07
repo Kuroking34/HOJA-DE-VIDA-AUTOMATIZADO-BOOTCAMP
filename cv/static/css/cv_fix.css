@@ -31,7 +31,7 @@ body {
     padding: 30px;
 }
 
-/* FOTO PERFIL (FIX DEFINITIVO) */
+/* FOTO PERFIL */
 .foto-perfil-wrapper {
     width: 140px;
     height: 140px;
@@ -48,7 +48,7 @@ body {
     display: block;
 }
 
-/* TEXTO COLUMNA IZQUIERDA */
+/* TEXTO IZQUIERDA */
 .cv-left h1 {
     font-size: 22px;
     margin-bottom: 6px;
@@ -66,10 +66,10 @@ body {
     font-size: 15px;
 }
 
-.cv-left p {
+.cv-left p,
+.cv-left li {
     font-size: 12.8px;
     line-height: 1.9;
-    margin-bottom: 10px;
 }
 
 .cv-left ul {
@@ -77,15 +77,9 @@ body {
     margin-top: 10px;
 }
 
-.cv-left li {
-    font-size: 12.8px;
-    line-height: 1.9;
-    margin-bottom: 6px;
-}
-
 /* DERECHA */
 .cv-right {
-    padding: 80px 40px 35px 40px;
+    padding: 80px 40px 35px;
 }
 
 .cv-right h3 {
@@ -115,7 +109,7 @@ body {
     color: #374151;
 }
 
-/* BOTÓN CERTIFICADO */
+/* BOTONES */
 .btn-certificado {
     display: inline-block;
     margin-top: 10px;
@@ -131,7 +125,6 @@ body {
     background: #1e40af;
 }
 
-/* LINK GRIS */
 .link-gris {
     color: #6b7280;
     text-decoration: none;
@@ -141,7 +134,7 @@ body {
     text-decoration: underline;
 }
 
-/* BOTÓN ADMINISTRAR CV */
+/* BOTÓN ADMIN */
 a[href*="admin"] {
     position: absolute;
     top: 22px;
@@ -159,30 +152,47 @@ a[href*="admin"]:hover {
     background: #1e40af;
 }
 
-/* RESPONSIVE */
+/* ===================== */
+/* RESPONSIVE MOBILE */
+/* ===================== */
 @media (max-width: 900px) {
+
+    body {
+        background: #ffffff;
+    }
 
     .cv-wrapper {
         grid-template-columns: 1fr;
-        margin: 10px;
-        border-radius: 10px;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .cv-left {
         padding: 20px;
+        text-align: center;
     }
 
-    .cv-right {
-        padding: 25px 20px;
+    .cv-left ul {
+        text-align: left;
     }
 
     .foto-perfil-wrapper {
         margin: 0 auto 15px;
     }
 
+    .cv-right {
+        padding: 25px 20px;
+    }
+
+    .cv-right h3 {
+        font-size: 17px;
+    }
+
     a[href*="admin"] {
         position: static;
-        display: inline-block;
-        margin-bottom: 15px;
+        display: block;
+        width: fit-content;
+        margin: 15px auto;
     }
 }
