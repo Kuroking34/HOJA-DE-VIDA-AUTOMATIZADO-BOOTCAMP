@@ -155,44 +155,101 @@ a[href*="admin"]:hover {
 /* ===================== */
 /* RESPONSIVE MOBILE */
 /* ===================== */
+/* ===================== */
+/* RESPONSIVE MOBILE PRO */
+/* ===================== */
 @media (max-width: 900px) {
 
     body {
-        background: #ffffff;
+        background: #e5e7eb;
     }
 
     .cv-wrapper {
         grid-template-columns: 1fr;
-        margin: 0;
-        border-radius: 0;
-        box-shadow: none;
+        margin: 12px;
+        border-radius: 14px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.12);
     }
 
+    /* IZQUIERDA */
     .cv-left {
-        padding: 20px;
+        padding: 25px 20px;
         text-align: center;
+    }
+
+    .foto-perfil-wrapper {
+        width: 160px;
+        height: 160px;
+        margin: 0 auto 18px;
+        border-width: 5px;
+    }
+
+    .cv-left h1 {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    .cv-left h2 {
+        font-size: 15px;
+        opacity: 0.9;
+    }
+
+    .cv-left h3 {
+        font-size: 14px;
+        margin-top: 20px;
     }
 
     .cv-left ul {
         text-align: left;
+        margin-top: 12px;
     }
 
-    .foto-perfil-wrapper {
-        margin: 0 auto 15px;
+    .cv-left li {
+        font-size: 13px;
+        padding: 4px 0;
     }
 
+    /* DERECHA */
     .cv-right {
-        padding: 25px 20px;
+        padding: 30px 22px;
     }
 
     .cv-right h3 {
         font-size: 17px;
+        margin-bottom: 16px;
     }
 
+    .item {
+        padding: 14px 12px;
+        border-radius: 10px;
+        background: #f9fafb;
+        margin-bottom: 16px;
+    }
+
+    .item strong {
+        font-size: 14px;
+    }
+
+    .item span {
+        font-size: 13px;
+    }
+
+    .item p {
+        font-size: 13.5px;
+        line-height: 1.6;
+    }
+
+    /* BOTÓN CERT */
+    .btn-certificado {
+        margin-top: 12px;
+        font-size: 13px;
+    }
+
+    /* BOTÓN ADMIN */
     a[href*="admin"] {
         position: static;
         display: block;
-        width: fit-content;
-        margin: 15px auto;
+        margin: 10px auto 0;
+        font-size: 13px;
     }
 }
