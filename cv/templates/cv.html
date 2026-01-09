@@ -4,7 +4,9 @@
 
 <div class="cv-wrapper">
 
-    <!-- COLUMNA IZQUIERDA -->
+    <!-- =========================
+         COLUMNA IZQUIERDA
+    ========================== -->
     <aside class="cv-left">
 
         {% if perfil.foto_perfil %}
@@ -37,7 +39,7 @@
             {% if perfil.direcciondomiciliaria %}<li><strong>Dirección domiciliaria:</strong> {{ perfil.direcciondomiciliaria }}</li>{% endif %}
 
             {% if perfil.sitioweb %}
-            <li class="web-item">
+            <li>
                 <a href="{{ perfil.sitioweb }}" target="_blank" class="btn-web">
                     🌐 Sitio web
                 </a>
@@ -47,9 +49,12 @@
 
     </aside>
 
-    <!-- COLUMNA DERECHA -->
+    <!-- =========================
+         COLUMNA DERECHA
+    ========================== -->
     <main class="cv-right">
 
+        <!-- EXPERIENCIA LABORAL -->
         {% if experiencias %}
         <section>
             <h3>Experiencia laboral</h3>
@@ -59,18 +64,23 @@
                 {% if exp.nombrempresa %}<strong>Empresa:</strong><span>{{ exp.nombrempresa }}</span>{% endif %}
                 {% if exp.lugarempresa %}<strong>Lugar:</strong><span>{{ exp.lugarempresa }}</span>{% endif %}
                 {% if exp.fechainiciogestion or exp.fechafingestion %}
-                <strong>Periodo:</strong>
-                <span>{{ exp.fechainiciogestion|date:"d/m/Y" }} — {{ exp.fechafingestion|date:"d/m/Y" }}</span>
+                    <strong>Periodo:</strong>
+                    <span>{{ exp.fechainiciogestion|date:"d/m/Y" }} — {{ exp.fechafingestion|date:"d/m/Y" }}</span>
                 {% endif %}
-                {% if exp.descripcionfunciones %}<strong>Funciones:</strong><p>{{ exp.descripcionfunciones }}</p>{% endif %}
+                {% if exp.descripcionfunciones %}
+                    <p>{{ exp.descripcionfunciones }}</p>
+                {% endif %}
                 {% if exp.rutacertificado %}
-                <a href="{{ exp.rutacertificado }}" target="_blank" class="btn-certificado">Ver certificado</a>
+                    <a href="{{ exp.rutacertificado }}" target="_blank" class="btn-certificado">
+                        Ver certificado
+                    </a>
                 {% endif %}
             </div>
             {% endfor %}
         </section>
         {% endif %}
 
+        <!-- CURSOS -->
         {% if cursos %}
         <section>
             <h3>Cursos</h3>
@@ -78,16 +88,25 @@
             <div class="item">
                 {% if c.nombrecurso %}<strong>Curso:</strong><span>{{ c.nombrecurso }}</span>{% endif %}
                 {% if c.entidadpatrocinadora %}<strong>Entidad:</strong><span>{{ c.entidadpatrocinadora }}</span>{% endif %}
-                {% if c.totalhoras %}<strong>Total horas:</strong><span>{{ c.totalhoras }}</span>{% endif %}
-                {% if c.descripcioncurso %}<strong>Descripción:</strong><p>{{ c.descripcioncurso }}</p>{% endif %}
+                {% if c.totalhoras %}<strong>Horas:</strong><span>{{ c.totalhoras }}</span>{% endif %}
+                {% if c.fechainicio or c.fechafin %}
+                    <strong>Periodo:</strong>
+                    <span>{{ c.fechainicio|date:"d/m/Y" }} — {{ c.fechafin|date:"d/m/Y" }}</span>
+                {% endif %}
+                {% if c.descripcioncurso %}
+                    <p>{{ c.descripcioncurso }}</p>
+                {% endif %}
                 {% if c.rutacertificado %}
-                <a href="{{ c.rutacertificado }}" target="_blank" class="btn-certificado">Ver certificado</a>
+                    <a href="{{ c.rutacertificado }}" target="_blank" class="btn-certificado">
+                        Ver certificado
+                    </a>
                 {% endif %}
             </div>
             {% endfor %}
         </section>
         {% endif %}
 
+        <!-- RECONOCIMIENTOS -->
         {% if reconocimientos %}
         <section>
             <h3>Reconocimientos</h3>
@@ -95,7 +114,47 @@
             <div class="item">
                 {% if r.tiporeconocimiento %}<strong>Tipo:</strong><span>{{ r.tiporeconocimiento }}</span>{% endif %}
                 {% if r.entidadpatrocinadora %}<strong>Entidad:</strong><span>{{ r.entidadpatrocinadora }}</span>{% endif %}
-                {% if r.descripcionreconocimiento %}<strong>Descripción:</strong><p>{{ r.descripcionreconocimiento }}</p>{% endif %}
+                {% if r.fechareconocimiento %}
+                    <strong>Fecha:</strong><span>{{ r.fechareconocimiento|date:"d/m/Y" }}</span>
+                {% endif %}
+                {% if r.descripcionreconocimiento %}
+                    <p>{{ r.descripcionreconocimiento }}</p>
+                {% endif %}
+                {% if r.rutacertificado %}
+                    <a href="{{ r.rutacertificado }}" target="_blank" class="btn-certificado">
+                        Ver certificado
+                    </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- PRODUCTOS ACADÉMICOS -->
+        {% if productos_academicos %}
+        <section>
+            <h3>Productos académicos</h3>
+            {% for pa in productos_academicos %}
+            <div class="item">
+                {% if pa.nombrerecurso %}<strong>Recurso:</strong><span>{{ pa.nombrerecurso }}</span>{% endif %}
+                {% if pa.clasificador %}<strong>Clasificación:</strong><span>{{ pa.clasificador }}</span>{% endif %}
+                {% if pa.descripcionproducto %}<p>{{ pa.descripcionproducto }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- PRODUCTOS LABORALES -->
+        {% if productos_laborales %}
+        <section>
+            <h3>Productos laborales</h3>
+            {% for pl in productos_laborales %}
+            <div class="item">
+                {% if pl.nombreproducto %}<strong>Producto:</strong><span>{{ pl.nombreproducto }}</span>{% endif %}
+                {% if pl.fechaproducto %}
+                    <strong>Fecha:</strong><span>{{ pl.fechaproducto|date:"d/m/Y" }}</span>
+                {% endif %}
+                {% if pl.descripcionproducto %}<p>{{ pl.descripcionproducto }}</p>{% endif %}
             </div>
             {% endfor %}
         </section>
@@ -103,5 +162,34 @@
 
     </main>
 </div>
+
+<!-- =========================
+     SECCIÓN SOLO PARA IMPRIMIR
+========================== -->
+{% if perfil.permitir_imprimir %}
+<div class="certificados-print">
+
+    <h2>Certificados</h2>
+
+    {% for exp in experiencias %}
+        {% if exp.rutacertificado %}
+            <iframe src="{{ exp.rutacertificado }}"></iframe>
+        {% endif %}
+    {% endfor %}
+
+    {% for c in cursos %}
+        {% if c.rutacertificado %}
+            <iframe src="{{ c.rutacertificado }}"></iframe>
+        {% endif %}
+    {% endfor %}
+
+    {% for r in reconocimientos %}
+        {% if r.rutacertificado %}
+            <iframe src="{{ r.rutacertificado }}"></iframe>
+        {% endif %}
+    {% endfor %}
+
+</div>
+{% endif %}
 
 {% endblock %}

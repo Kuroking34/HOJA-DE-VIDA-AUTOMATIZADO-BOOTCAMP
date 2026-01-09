@@ -228,3 +228,52 @@ body {
         padding: 14px;
     }
 }
+/* =========================
+   IMPRESIÓN / PDF
+========================= */
+
+.print-btn {
+    background: #047857;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+@media print {
+
+    body {
+        background: #ffffff;
+    }
+
+    .admin-bar,
+    .admin-btn,
+    .print-btn,
+    .btn-web,
+    .btn-certificado {
+        display: none !important;
+    }
+
+    .cv-wrapper {
+        box-shadow: none;
+        margin: 0;
+    }
+
+    .certificados-print {
+        display: block;
+        margin-top: 40px;
+    }
+
+    .certificados-print iframe {
+        width: 100%;
+        height: 900px;
+        border: none;
+        margin-bottom: 40px;
+    }
+}
+
+.certificados-print {
+    display: none;
+}

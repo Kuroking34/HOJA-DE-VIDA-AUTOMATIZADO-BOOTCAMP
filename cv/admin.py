@@ -7,7 +7,7 @@ from .models import (
     Cursosrealizados,
     Reconocimientos,
     Productosacademicos,
-    Productoslaborales
+    Productoslaborales,
 )
 
 # =========================
@@ -77,9 +77,17 @@ class ProductosacademicosForm(forms.ModelForm):
 @admin.register(Datospersonales)
 class DatospersonalesAdmin(admin.ModelAdmin):
     form = DatospersonalesForm
-    list_display = ('nombres', 'apellidos', 'perfilactivo')
-    list_editable = ('perfilactivo',)
-    list_filter = ('perfilactivo',)
+    list_display = (
+        'nombres',
+        'apellidos',
+        'perfilactivo',
+        'permitir_impresion',  # ➕ AÑADIDO
+    )
+    list_editable = (
+        'perfilactivo',
+        'permitir_impresion',  # ➕ AÑADIDO
+    )
+    list_filter = ('perfilactivo', 'permitir_impresion')
     search_fields = ('nombres', 'apellidos', 'numerocedula')
 
 

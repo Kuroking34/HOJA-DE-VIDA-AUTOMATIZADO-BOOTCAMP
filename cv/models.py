@@ -10,6 +10,13 @@ class Datospersonales(models.Model):
         null=True
     )
     perfilactivo = models.BooleanField(default=False)
+
+    # ➕ AÑADIDO: control de impresión
+    permitir_impresion = models.BooleanField(
+        default=False,
+        help_text="Permite mostrar el botón de imprimir y los certificados"
+    )
+
     apellidos = models.CharField(max_length=60, blank=True, null=True)
     nombres = models.CharField(max_length=60, blank=True, null=True)
     nacionalidad = models.CharField(max_length=20, blank=True, null=True)
@@ -28,7 +35,6 @@ class Datospersonales(models.Model):
     class Meta:
         db_table = 'DATOSPERSONALES'
 
-    # ✅ CORRECCIÓN SEGURA PARA POSTGRESQL / AZURE
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
 

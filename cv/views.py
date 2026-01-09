@@ -22,6 +22,7 @@ def cv_automatico(request):
         "reconocimientos": reconocimientos,
         "productos_academicos": productos_academicos,
         "productos_laborales": productos_laborales,
+        "permitir_impresion": perfil.permitir_impresion,  # ✅
     }
 
     return render(request, "cv.html", context)

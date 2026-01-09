@@ -16,6 +16,12 @@
 <!-- BARRA ADMIN -->
 <div class="admin-bar">
     <a href="/admin/" class="admin-btn">⚙ Administrar CV</a>
+
+    {% if perfil and permitir_impresion %}
+        <button onclick="window.print()" class="print-btn">
+            🖨 Imprimir hoja de vida
+        </button>
+    {% endif %}
 </div>
 
 {% block content %}{% endblock %}
