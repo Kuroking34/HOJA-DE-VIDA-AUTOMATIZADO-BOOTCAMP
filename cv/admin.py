@@ -81,11 +81,11 @@ class DatospersonalesAdmin(admin.ModelAdmin):
         'nombres',
         'apellidos',
         'perfilactivo',
-        'permitir_impresion',  # ➕ AÑADIDO
+        'permitir_impresion',
     )
     list_editable = (
         'perfilactivo',
-        'permitir_impresion',  # ➕ AÑADIDO
+        'permitir_impresion',
     )
     list_filter = ('perfilactivo', 'permitir_impresion')
     search_fields = ('nombres', 'apellidos', 'numerocedula')
@@ -93,14 +93,26 @@ class DatospersonalesAdmin(admin.ModelAdmin):
 
 @admin.register(Experiencialaboral)
 class ExperiencialaboralAdmin(admin.ModelAdmin):
-    list_display = ('cargodesempenado', 'nombrempresa', 'perfil')
+    list_display = (
+        'cargodesempenado',
+        'nombrempresa',
+        'perfil',
+        'activarparaqueseveaenfront',
+        'certificado_pdf',  # ✅ SE VE EL PDF
+    )
     list_filter = ('activarparaqueseveaenfront',)
     search_fields = ('cargodesempenado', 'nombrempresa')
 
 
 @admin.register(Cursosrealizados)
 class CursosrealizadosAdmin(admin.ModelAdmin):
-    list_display = ('nombrecurso', 'fechainicio', 'perfil')
+    list_display = (
+        'nombrecurso',
+        'fechainicio',
+        'perfil',
+        'activarparaqueseveaenfront',
+        'certificado_pdf',  # ✅
+    )
     list_filter = ('activarparaqueseveaenfront',)
     search_fields = ('nombrecurso',)
 
@@ -108,20 +120,36 @@ class CursosrealizadosAdmin(admin.ModelAdmin):
 @admin.register(Reconocimientos)
 class ReconocimientosAdmin(admin.ModelAdmin):
     form = ReconocimientosForm
-    list_display = ('tiporeconocimiento', 'fechareconocimiento', 'perfil')
+    list_display = (
+        'tiporeconocimiento',
+        'fechareconocimiento',
+        'perfil',
+        'activarparaqueseveaenfront',
+        'certificado_pdf',  # ✅
+    )
     list_filter = ('tiporeconocimiento', 'activarparaqueseveaenfront')
 
 
 @admin.register(Productosacademicos)
 class ProductosacademicosAdmin(admin.ModelAdmin):
     form = ProductosacademicosForm
-    list_display = ('nombrerecurso', 'clasificador', 'perfil')
+    list_display = (
+        'nombrerecurso',
+        'clasificador',
+        'perfil',
+        'activarparaqueseveaenfront',
+    )
     list_filter = ('clasificador', 'activarparaqueseveaenfront')
     search_fields = ('nombrerecurso',)
 
 
 @admin.register(Productoslaborales)
 class ProductoslaboralesAdmin(admin.ModelAdmin):
-    list_display = ('nombreproducto', 'fechaproducto', 'perfil')
+    list_display = (
+        'nombreproducto',
+        'fechaproducto',
+        'perfil',
+        'activarparaqueseveaenfront',
+    )
     list_filter = ('activarparaqueseveaenfront',)
     search_fields = ('nombreproducto',)

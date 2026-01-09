@@ -11,7 +11,7 @@ class Datospersonales(models.Model):
     )
     perfilactivo = models.BooleanField(default=False)
 
-    # ➕ AÑADIDO: control de impresión
+    # ➕ control de impresión
     permitir_impresion = models.BooleanField(
         default=False,
         help_text="Permite mostrar el botón de imprimir y los certificados"
@@ -65,7 +65,16 @@ class Cursosrealizados(models.Model):
     telefonocontactoauspicia = models.CharField(max_length=60, blank=True, null=True)
     emailempresapatrocinadora = models.CharField(max_length=60, blank=True, null=True)
     activarparaqueseveaenfront = models.BooleanField(default=True)
+
+    # existente (NO se toca)
     rutacertificado = models.CharField(max_length=100, blank=True, null=True)
+
+    # ➕ NUEVO PDF
+    certificado_pdf = models.FileField(
+        upload_to='certificados/cursos/',
+        blank=True,
+        null=True
+    )
 
     class Meta:
         db_table = 'CURSOSREALIZADOS'
@@ -92,7 +101,14 @@ class Experiencialaboral(models.Model):
     fechafingestion = models.DateField(blank=True, null=True)
     descripcionfunciones = models.CharField(max_length=100, blank=True, null=True)
     activarparaqueseveaenfront = models.BooleanField(default=True)
+
     rutacertificado = models.CharField(max_length=100, blank=True, null=True)
+
+    certificado_pdf = models.FileField(
+        upload_to='certificados/experiencia/',
+        blank=True,
+        null=True
+    )
 
     class Meta:
         db_table = 'EXPERIENCIALABORAL'
@@ -153,7 +169,15 @@ class Reconocimientos(models.Model):
     nombrecontactoauspicia = models.CharField(max_length=100, blank=True, null=True)
     telefonocontactoauspicia = models.CharField(max_length=60, blank=True, null=True)
     activarparaqueseveaenfront = models.BooleanField(default=True)
+
     rutacertificado = models.CharField(max_length=100, blank=True, null=True)
+
+    # ➕ ESTE ES EL CLAVE PARA TU CASO
+    certificado_pdf = models.FileField(
+        upload_to='certificados/reconocimientos/',
+        blank=True,
+        null=True
+    )
 
     class Meta:
         db_table = 'RECONOCIMIENTOS'

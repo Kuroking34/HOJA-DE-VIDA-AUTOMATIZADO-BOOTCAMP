@@ -7,3 +7,5 @@ whitenoise
 django-storages[azure]
 azure-storage-blob
 Pillow
+PyPDF2
+requests

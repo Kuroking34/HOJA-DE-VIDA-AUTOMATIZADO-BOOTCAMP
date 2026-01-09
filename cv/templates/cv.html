@@ -47,6 +47,18 @@
             {% endif %}
         </ul>
 
+        <!-- BOTÓN IMPRIMIR -->
+        {% if permitir_impresion %}
+            <button onclick="window.print()" class="btn-certificado">
+                🖨 Imprimir hoja de vida
+            </button>
+        {% endif %}
+        {% if permitir_impresion %}
+            <a href="{% url 'imprimir_certificados' %}" class="btn-certificado">
+                📎 Imprimir todos los certificados
+            </a>
+        {% endif %}
+
     </aside>
 
     <!-- =========================
@@ -70,9 +82,16 @@
                 {% if exp.descripcionfunciones %}
                     <p>{{ exp.descripcionfunciones }}</p>
                 {% endif %}
+
                 {% if exp.rutacertificado %}
                     <a href="{{ exp.rutacertificado }}" target="_blank" class="btn-certificado">
                         Ver certificado
+                    </a>
+                {% endif %}
+
+                {% if exp.certificado_pdf %}
+                    <a href="{{ exp.certificado_pdf.url }}" target="_blank" class="btn-certificado">
+                        Abrir PDF
                     </a>
                 {% endif %}
             </div>
@@ -96,9 +115,16 @@
                 {% if c.descripcioncurso %}
                     <p>{{ c.descripcioncurso }}</p>
                 {% endif %}
+
                 {% if c.rutacertificado %}
                     <a href="{{ c.rutacertificado }}" target="_blank" class="btn-certificado">
                         Ver certificado
+                    </a>
+                {% endif %}
+
+                {% if c.certificado_pdf %}
+                    <a href="{{ c.certificado_pdf.url }}" target="_blank" class="btn-certificado">
+                        Abrir PDF
                     </a>
                 {% endif %}
             </div>
@@ -120,9 +146,16 @@
                 {% if r.descripcionreconocimiento %}
                     <p>{{ r.descripcionreconocimiento }}</p>
                 {% endif %}
+
                 {% if r.rutacertificado %}
                     <a href="{{ r.rutacertificado }}" target="_blank" class="btn-certificado">
                         Ver certificado
+                    </a>
+                {% endif %}
+
+                {% if r.certificado_pdf %}
+                    <a href="{{ r.certificado_pdf.url }}" target="_blank" class="btn-certificado">
+                        Abrir PDF
                     </a>
                 {% endif %}
             </div>
@@ -134,11 +167,13 @@
         {% if productos_academicos %}
         <section>
             <h3>Productos académicos</h3>
-            {% for pa in productos_academicos %}
+            {% for p in productos_academicos %}
             <div class="item">
-                {% if pa.nombrerecurso %}<strong>Recurso:</strong><span>{{ pa.nombrerecurso }}</span>{% endif %}
-                {% if pa.clasificador %}<strong>Clasificación:</strong><span>{{ pa.clasificador }}</span>{% endif %}
-                {% if pa.descripcionproducto %}<p>{{ pa.descripcionproducto }}</p>{% endif %}
+                {% if p.nombrerecurso %}<strong>Recurso:</strong><span>{{ p.nombrerecurso }}</span>{% endif %}
+                {% if p.clasificador %}<strong>Tipo:</strong><span>{{ p.clasificador }}</span>{% endif %}
+                {% if p.descripcion %}
+                    <p>{{ p.descripcion }}</p>
+                {% endif %}
             </div>
             {% endfor %}
         </section>
@@ -148,13 +183,15 @@
         {% if productos_laborales %}
         <section>
             <h3>Productos laborales</h3>
-            {% for pl in productos_laborales %}
+            {% for p in productos_laborales %}
             <div class="item">
-                {% if pl.nombreproducto %}<strong>Producto:</strong><span>{{ pl.nombreproducto }}</span>{% endif %}
-                {% if pl.fechaproducto %}
-                    <strong>Fecha:</strong><span>{{ pl.fechaproducto|date:"d/m/Y" }}</span>
+                {% if p.nombreproducto %}<strong>Producto:</strong><span>{{ p.nombreproducto }}</span>{% endif %}
+                {% if p.fechaproducto %}
+                    <strong>Fecha:</strong><span>{{ p.fechaproducto|date:"d/m/Y" }}</span>
                 {% endif %}
-                {% if pl.descripcionproducto %}<p>{{ pl.descripcionproducto }}</p>{% endif %}
+                {% if p.descripcion %}
+                    <p>{{ p.descripcion }}</p>
+                {% endif %}
             </div>
             {% endfor %}
         </section>
@@ -164,31 +201,29 @@
 </div>
 
 <!-- =========================
-     SECCIÓN SOLO PARA IMPRIMIR
+     SECCIÓN QUE SE IMPRIME
 ========================== -->
-{% if perfil.permitir_imprimir %}
+{% if perfil.permitir_impresion %}
 <div class="certificados-print">
-
-    <h2>Certificados</h2>
+    <h2>Certificados adjuntos</h2>
 
     {% for exp in experiencias %}
-        {% if exp.rutacertificado %}
-            <iframe src="{{ exp.rutacertificado }}"></iframe>
+        {% if exp.certificado_pdf %}
+            <p>📄 {{ exp.cargodesempenado }}</p>
         {% endif %}
     {% endfor %}
 
     {% for c in cursos %}
-        {% if c.rutacertificado %}
-            <iframe src="{{ c.rutacertificado }}"></iframe>
+        {% if c.certificado_pdf %}
+            <p>📄 {{ c.nombrecurso }}</p>
         {% endif %}
     {% endfor %}
 
     {% for r in reconocimientos %}
-        {% if r.rutacertificado %}
-            <iframe src="{{ r.rutacertificado }}"></iframe>
+        {% if r.certificado_pdf %}
+            <p>📄 {{ r.tiporeconocimiento }}</p>
         {% endif %}
     {% endfor %}
-
 </div>
 {% endif %}
 
