@@ -117,6 +117,7 @@ body {
     font-size: 12.8px;
     line-height: 1.8;
     margin-bottom: 6px;
+    word-wrap: break-word;
 }
 
 /* BOTÓN SITIO WEB */
@@ -142,6 +143,10 @@ body {
     padding: 70px 40px 35px;
 }
 
+.cv-right section {
+    margin-bottom: 25px;
+}
+
 .cv-right h3 {
     font-size: 17px;
     border-bottom: 2px solid #0f172a;
@@ -149,7 +154,9 @@ body {
     padding-bottom: 4px;
 }
 
-/* ITEMS */
+/* =========================
+   ITEMS (TODAS LAS SECCIONES)
+========================= */
 .item {
     background: #f9fafb;
     border-radius: 8px;
@@ -160,20 +167,34 @@ body {
 .item strong {
     display: block;
     font-size: 14px;
+    margin-top: 4px;
 }
 
 .item span {
     font-size: 13px;
     color: #4b5563;
+    word-wrap: break-word;
 }
 
 .item p {
     font-size: 13px;
-    margin-top: 4px;
+    margin-top: 6px;
     color: #374151;
+    word-wrap: break-word;
 }
 
-/* BOTÓN CERTIFICADO */
+/* =========================
+   DATOS UNO DEBAJO DEL OTRO
+========================= */
+.item strong,
+.item span {
+    display: block;        /* cada campo en su propia línea */
+    margin-bottom: 4px;    /* pequeño espacio entre líneas */
+}
+
+/* =========================
+   BOTÓN CERTIFICADO
+========================= */
 .btn-certificado {
     display: inline-block;
     margin-top: 8px;
@@ -228,26 +249,25 @@ body {
         padding: 14px;
     }
 }
-/* =========================
-   IMPRESIÓN / PDF
-========================= */
-
-.print-btn {
-    background: #047857;
-    color: #ffffff;
-    padding: 8px 18px;
-    border-radius: 8px;
-    border: none;
-    font-size: 13px;
-    cursor: pointer;
-}
 
 @media print {
 
-    body {
-        background: #ffffff;
+    /* RESET GENERAL PARA IMPRESIÓN */
+    * {
+        background: transparent !important;
+        color: #000000 !important;
+        box-shadow: none !important;
     }
 
+    body {
+        font-family: "Times New Roman", serif;
+        font-size: 12px;
+        line-height: 1.4;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* OCULTAR BOTONES Y COSAS WEB */
     .admin-bar,
     .admin-btn,
     .print-btn,
@@ -256,24 +276,79 @@ body {
         display: none !important;
     }
 
+    /* CONTENEDOR PRINCIPAL */
     .cv-wrapper {
-        box-shadow: none;
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    /* COLUMNA IZQUIERDA */
+    .cv-left {
+        padding: 0 0 15px 0;
+        text-align: center;
+        border-bottom: 2px solid #000;
+        margin-bottom: 15px;
+    }
+
+    .cv-left h1 {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    .perfil-desc {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    /* DATOS PERSONALES */
+    .cv-left ul {
+        text-align: left;
+        margin-top: 10px;
+    }
+
+    .cv-left li {
+        font-size: 11px;
+    }
+
+    /* COLUMNA DERECHA */
+    .cv-right {
+        padding: 0;
+    }
+
+    .cv-right section {
+        margin-bottom: 15px;
+    }
+
+    .cv-right h3 {
+        font-size: 14px;
+        border-bottom: 1px solid #000;
+        margin-bottom: 6px;
+        padding-bottom: 2px;
+    }
+
+    /* ITEMS */
+    .item {
+        padding: 0;
+        margin-bottom: 8px;
+    }
+
+    .item strong {
+        font-size: 12px;
+        margin-bottom: 2px;
+    }
+
+    .item span,
+    .item p {
+        font-size: 11px;
         margin: 0;
     }
 
-    .certificados-print {
-        display: block;
-        margin-top: 40px;
+    /* EVITAR QUE SE CORTE MAL */
+    section,
+    .item {
+        page-break-inside: avoid;
     }
-
-    .certificados-print iframe {
-        width: 100%;
-        height: 900px;
-        border: none;
-        margin-bottom: 40px;
-    }
-}
-
-.certificados-print {
-    display: none;
 }

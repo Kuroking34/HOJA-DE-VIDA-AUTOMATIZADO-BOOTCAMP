@@ -3,6 +3,7 @@ from django import forms
 
 from .models import (
     Datospersonales,
+    Educacion,
     Experiencialaboral,
     Cursosrealizados,
     Reconocimientos,
@@ -11,84 +12,56 @@ from .models import (
 )
 
 # =========================
-# CHOICES
+# CHOICES SOLO ADMIN
 # =========================
-
-SEXO_CHOICES = [
-    ('M', 'Masculino'),
-    ('F', 'Femenino'),
+NIVEL_EDUCACION = [
+    ('PRIMARIA', 'Primaria'),
+    ('SECUNDARIA', 'Secundaria'),
+    ('SUPERIOR', 'Superior'),
+    ('POSTGRADO', 'Postgrado'),
 ]
 
-ESTADO_CIVIL_CHOICES = [
-    ('SOLTERO', 'Soltero'),
-    ('CASADO', 'Casado'),
-]
-
-TIPOS_RECONOCIMIENTO = [
-    ('Privado', 'Privado'),
-    ('Público', 'Público'),
-    ('Académico', 'Académico'),
-]
-
-CLASIFICADOR_PRODUCTO = [
-    ('ARTICULO', 'Artículo'),
-    ('LIBRO', 'Libro'),
-]
 
 # =========================
 # FORMS
 # =========================
-
-class DatospersonalesForm(forms.ModelForm):
-    sexo = forms.ChoiceField(choices=SEXO_CHOICES, required=False)
-    estadocivil = forms.ChoiceField(choices=ESTADO_CIVIL_CHOICES, required=False)
+class EducacionForm(forms.ModelForm):
+    nivel = forms.ChoiceField(choices=NIVEL_EDUCACION)
 
     class Meta:
-        model = Datospersonales
-        fields = "__all__"
-
-
-class ReconocimientosForm(forms.ModelForm):
-    tiporeconocimiento = forms.ChoiceField(
-        choices=TIPOS_RECONOCIMIENTO,
-        required=True
-    )
-
-    class Meta:
-        model = Reconocimientos
-        fields = "__all__"
-
-
-class ProductosacademicosForm(forms.ModelForm):
-    clasificador = forms.ChoiceField(
-        choices=CLASIFICADOR_PRODUCTO,
-        required=False
-    )
-
-    class Meta:
-        model = Productosacademicos
+        model = Educacion
         fields = "__all__"
 
 
 # =========================
 # ADMIN
 # =========================
-
 @admin.register(Datospersonales)
 class DatospersonalesAdmin(admin.ModelAdmin):
-    form = DatospersonalesForm
     list_display = (
         'nombres',
         'apellidos',
         'perfilactivo',
         'permitir_impresion',
     )
-    list_editable = (
-        'perfilactivo',
-        'permitir_impresion',
-    )
+    list_editable = ('perfilactivo', 'permitir_impresion')
     list_filter = ('perfilactivo', 'permitir_impresion')
     search_fields = ('nombres', 'apellidos', 'numerocedula')
+
+
+@admin.register(Educacion)
+class EducacionAdmin(admin.ModelAdmin):
+    form = EducacionForm
+    list_display = (
+        'nivel',
+        'institucion',
+        'titulo_obtenido',
+        'perfil',
+        'activarparaqueseveaenfront',
+        'certificado_pdf',
+    )
+    list_filter = ('nivel', 'activarparaqueseveaenfront')
+    search_fields = ('institucion', 'titulo_obtenido')
 
 
 @admin.register(Experiencialaboral)
@@ -98,10 +71,8 @@ class ExperiencialaboralAdmin(admin.ModelAdmin):
         'nombrempresa',
         'perfil',
         'activarparaqueseveaenfront',
-        'certificado_pdf',  # ✅ SE VE EL PDF
+        'certificado_pdf',
     )
-    list_filter = ('activarparaqueseveaenfront',)
-    search_fields = ('cargodesempenado', 'nombrempresa')
 
 
 @admin.register(Cursosrealizados)
@@ -111,36 +82,29 @@ class CursosrealizadosAdmin(admin.ModelAdmin):
         'fechainicio',
         'perfil',
         'activarparaqueseveaenfront',
-        'certificado_pdf',  # ✅
+        'certificado_pdf',
     )
-    list_filter = ('activarparaqueseveaenfront',)
-    search_fields = ('nombrecurso',)
 
 
 @admin.register(Reconocimientos)
 class ReconocimientosAdmin(admin.ModelAdmin):
-    form = ReconocimientosForm
     list_display = (
         'tiporeconocimiento',
         'fechareconocimiento',
         'perfil',
         'activarparaqueseveaenfront',
-        'certificado_pdf',  # ✅
+        'certificado_pdf',
     )
-    list_filter = ('tiporeconocimiento', 'activarparaqueseveaenfront')
 
 
 @admin.register(Productosacademicos)
 class ProductosacademicosAdmin(admin.ModelAdmin):
-    form = ProductosacademicosForm
     list_display = (
         'nombrerecurso',
         'clasificador',
         'perfil',
         'activarparaqueseveaenfront',
     )
-    list_filter = ('clasificador', 'activarparaqueseveaenfront')
-    search_fields = ('nombrerecurso',)
 
 
 @admin.register(Productoslaborales)
@@ -151,5 +115,3 @@ class ProductoslaboralesAdmin(admin.ModelAdmin):
         'perfil',
         'activarparaqueseveaenfront',
     )
-    list_filter = ('activarparaqueseveaenfront',)
-    search_fields = ('nombreproducto',)

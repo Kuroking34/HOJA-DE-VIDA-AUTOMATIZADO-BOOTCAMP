@@ -1,21 +1,27 @@
 ﻿from django.db import models
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 
 
+# =========================
+# VALIDADOR PDF
+# =========================
+def validar_pdf(archivo):
+    if archivo:
+        if not archivo.name.lower().endswith('.pdf'):
+            raise ValidationError("Solo se permiten archivos PDF.")
+
+
+# =========================
+# DATOS PERSONALES
+# =========================
 class Datospersonales(models.Model):
     idperfil = models.IntegerField(primary_key=True)
     descripcionperfil = models.CharField(max_length=50, blank=True, null=True)
-    foto_perfil = models.ImageField(
-        upload_to='perfiles/',
-        blank=True,
-        null=True
-    )
+    foto_perfil = models.ImageField(upload_to='perfiles/', blank=True, null=True)
     perfilactivo = models.BooleanField(default=False)
 
-    # ➕ control de impresión
-    permitir_impresion = models.BooleanField(
-        default=False,
-        help_text="Permite mostrar el botón de imprimir y los certificados"
-    )
+    permitir_impresion = models.BooleanField(default=False)
 
     apellidos = models.CharField(max_length=60, blank=True, null=True)
     nombres = models.CharField(max_length=60, blank=True, null=True)
@@ -37,7 +43,6 @@ class Datospersonales(models.Model):
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-
         if self.perfilactivo:
             Datospersonales.objects.exclude(pk=self.pk).update(perfilactivo=False)
 
@@ -45,8 +50,49 @@ class Datospersonales(models.Model):
         return f"{self.nombres} {self.apellidos}"
 
 
+# =========================
+# EDUCACION (NUEVA TABLA)
+# =========================
+class Educacion(models.Model):
+    ideducacion = models.IntegerField(primary_key=True)
+
+    perfil = models.ForeignKey(
+        Datospersonales,
+        on_delete=models.CASCADE,
+        related_name="educaciones",
+        blank=True,
+        null=True,
+        db_column='idperfilconqueestaactivo'
+    )
+
+    nivel = models.CharField(max_length=30)
+    institucion = models.CharField(max_length=150)
+    titulo_obtenido = models.CharField(max_length=150, blank=True, null=True)
+    graduado = models.BooleanField(default=True)
+    fecha_inicio = models.DateField(blank=True, null=True)
+    fecha_fin = models.DateField(blank=True, null=True)
+    activarparaqueseveaenfront = models.BooleanField(default=True)
+
+    certificado_pdf = models.FileField(
+        upload_to='certificados/educacion/',
+        blank=True,
+        null=True,
+        validators=[
+            validar_pdf,
+            FileExtensionValidator(['pdf'])
+        ]
+    )
+
+    class Meta:
+        db_table = 'EDUCACION'
+
+
+# =========================
+# CURSOS REALIZADOS
+# =========================
 class Cursosrealizados(models.Model):
     idcursorealizado = models.IntegerField(primary_key=True)
+
     perfil = models.ForeignKey(
         Datospersonales,
         on_delete=models.CASCADE,
@@ -55,6 +101,7 @@ class Cursosrealizados(models.Model):
         null=True,
         db_column='idperfilconqueestaactivo'
     )
+
     nombrecurso = models.CharField(max_length=100, blank=True, null=True)
     fechainicio = models.DateField(blank=True, null=True)
     fechafin = models.DateField(blank=True, null=True)
@@ -66,22 +113,25 @@ class Cursosrealizados(models.Model):
     emailempresapatrocinadora = models.CharField(max_length=60, blank=True, null=True)
     activarparaqueseveaenfront = models.BooleanField(default=True)
 
-    # existente (NO se toca)
     rutacertificado = models.CharField(max_length=100, blank=True, null=True)
 
-    # ➕ NUEVO PDF
     certificado_pdf = models.FileField(
         upload_to='certificados/cursos/',
         blank=True,
-        null=True
+        null=True,
+        validators=[validar_pdf, FileExtensionValidator(['pdf'])]
     )
 
     class Meta:
         db_table = 'CURSOSREALIZADOS'
 
 
+# =========================
+# EXPERIENCIA LABORAL
+# =========================
 class Experiencialaboral(models.Model):
     idexperiencilaboral = models.IntegerField(primary_key=True)
+
     perfil = models.ForeignKey(
         Datospersonales,
         on_delete=models.CASCADE,
@@ -90,6 +140,7 @@ class Experiencialaboral(models.Model):
         null=True,
         db_column='idperfilconqueestaactivo'
     )
+
     cargodesempenado = models.CharField(max_length=100, blank=True, null=True)
     nombrempresa = models.CharField(max_length=50, blank=True, null=True)
     lugarempresa = models.CharField(max_length=50, blank=True, null=True)
@@ -107,15 +158,20 @@ class Experiencialaboral(models.Model):
     certificado_pdf = models.FileField(
         upload_to='certificados/experiencia/',
         blank=True,
-        null=True
+        null=True,
+        validators=[validar_pdf, FileExtensionValidator(['pdf'])]
     )
 
     class Meta:
         db_table = 'EXPERIENCIALABORAL'
 
 
+# =========================
+# PRODUCTOS ACADÉMICOS
+# =========================
 class Productosacademicos(models.Model):
     idproductoacademico = models.IntegerField(primary_key=True)
+
     perfil = models.ForeignKey(
         Datospersonales,
         on_delete=models.CASCADE,
@@ -124,6 +180,7 @@ class Productosacademicos(models.Model):
         null=True,
         db_column='idperfilconqueestaactivo'
     )
+
     nombrerecurso = models.CharField(max_length=100, blank=True, null=True)
     clasificador = models.CharField(max_length=100, blank=True, null=True)
     descripcion = models.CharField(max_length=100, blank=True, null=True)
@@ -133,8 +190,12 @@ class Productosacademicos(models.Model):
         db_table = 'PRODUCTOSACADEMICOS'
 
 
+# =========================
+# PRODUCTOS LABORALES
+# =========================
 class Productoslaborales(models.Model):
     idproductoslaborales = models.IntegerField(primary_key=True)
+
     perfil = models.ForeignKey(
         Datospersonales,
         on_delete=models.CASCADE,
@@ -143,6 +204,7 @@ class Productoslaborales(models.Model):
         null=True,
         db_column='idperfilconqueestaactivo'
     )
+
     nombreproducto = models.CharField(max_length=100, blank=True, null=True)
     fechaproducto = models.DateField(blank=True, null=True)
     descripcion = models.CharField(max_length=100, blank=True, null=True)
@@ -152,8 +214,12 @@ class Productoslaborales(models.Model):
         db_table = 'PRODUCTOSLABORALES'
 
 
+# =========================
+# RECONOCIMIENTOS
+# =========================
 class Reconocimientos(models.Model):
     idreconocimiento = models.IntegerField(primary_key=True)
+
     perfil = models.ForeignKey(
         Datospersonales,
         on_delete=models.CASCADE,
@@ -162,6 +228,7 @@ class Reconocimientos(models.Model):
         null=True,
         db_column='idperfilconqueestaactivo'
     )
+
     tiporeconocimiento = models.CharField(max_length=100, blank=True, null=True)
     fechareconocimiento = models.DateField(blank=True, null=True)
     descripcionreconocimiento = models.CharField(max_length=100, blank=True, null=True)
@@ -172,11 +239,11 @@ class Reconocimientos(models.Model):
 
     rutacertificado = models.CharField(max_length=100, blank=True, null=True)
 
-    # ➕ ESTE ES EL CLAVE PARA TU CASO
     certificado_pdf = models.FileField(
         upload_to='certificados/reconocimientos/',
         blank=True,
-        null=True
+        null=True,
+        validators=[validar_pdf, FileExtensionValidator(['pdf'])]
     )
 
     class Meta:
