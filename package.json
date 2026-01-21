@@ -1,0 +1,21 @@
+{
+  "name": "hoja-de-vida-automatizado-bootcamp",
+  "version": "1.0.0",
+  "description": "Subir la hoja de vida",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robertocarlosalv2006-ui/HOJA-DE-VIDA-AUTOMATIZADO-BOOTCAMP.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/robertocarlosalv2006-ui/HOJA-DE-VIDA-AUTOMATIZADO-BOOTCAMP/issues"
+  },
+  "homepage": "https://github.com/robertocarlosalv2006-ui/HOJA-DE-VIDA-AUTOMATIZADO-BOOTCAMP#readme"
+}
