@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CV Completo</title>
+    <style>
+        @page { size: A4; margin: 1.5cm; }
+        body { font-family: Helvetica, Arial, sans-serif; color: #1a1a1a; line-height: 1.4; font-size: 12px; }
+        
+        .header { border-bottom: 4px solid #2563eb; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { color: #2563eb; margin: 0; text-transform: uppercase; font-size: 32px; font-weight: 800; }
+        .header-role { font-size: 16px; font-weight: bold; color: #444; margin: 8px 0; text-transform: uppercase; }
+        .header-contact { font-size: 13px; color: #333; line-height: 1.6; }
+        .profile-img { width: 140px; height: 140px; border-radius: 50%; border: 4px solid #2563eb; object-fit: cover; }
+        
+        h3 { color: #0f172a; background-color: #f1f5f9; padding: 8px 12px; border-left: 6px solid #2563eb; margin: 25px 0 15px; text-transform: uppercase; font-size: 15px; font-weight: bold; }
+        
+        .item { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; }
+        .item:last-child { border-bottom: none; }
+        
+        .item-table { width: 100%; margin-bottom: 5px; }
+        .td-left { text-align: left; font-weight: bold; font-size: 14px; color: #000; vertical-align: top; }
+        .td-right { text-align: right; font-weight: bold; font-size: 12px; color: #555; vertical-align: top; width: 25%; }
+        
+        .item-sub { color: #2563eb; font-size: 12px; font-weight: bold; margin-bottom: 6px; display: block; }
+        .item-desc { font-size: 12px; text-align: justify; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <table style="width: 100%;">
+            <tr>
+                <td style="width: 70%; vertical-align: top; padding-right: 20px;">
+                    <h1>{{ perfil.nombres }} {{ perfil.apellidos }}</h1>
+                    <div class="header-role">{{ perfil.descripcionperfil }}</div>
+                    <div class="header-contact">
+                        <div><strong>Email:</strong> {{ perfil.email_contacto }}</div>
+                        <div><strong>Teléfono:</strong> {{ perfil.telefonofijo|default:perfil.telefonoconvencional }}</div>
+                        <div><strong>Dirección:</strong> {{ perfil.direcciondomiciliaria }}</div>
+                        {% if perfil.sitioweb %}<div><strong>Web:</strong> {{ perfil.sitioweb }}</div>{% endif %}
+                    </div>
+                </td>
+                <td style="width: 30%; text-align: right; vertical-align: top;">
+                    {% if perfil.fotoperfil %}
+                        <img src="{{ perfil.fotoperfil.url }}" class="profile-img">
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    {% if experiencias %}
+    <h3>Experiencia Laboral</h3>
+    {% for exp in experiencias %}
+    <div class="item">
+        <table class="item-table"><tr><td class="td-left">{{ exp.cargodesempenado }}</td><td class="td-right">{{ exp.fechainiciogestion|date:"Y" }} - {% if exp.fechafingestion %}{{ exp.fechafingestion|date:"Y" }}{% else %}Actual{% endif %}</td></tr></table>
+        <span class="item-sub">{{ exp.nombrempresa }} | {{ exp.lugarempresa }}</span>
+        <div class="item-desc">{{ exp.descripcionfunciones }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if cursos %}
+    <h3>Educación y Cursos</h3>
+    {% for curso in cursos %}
+    <div class="item">
+        <table class="item-table"><tr><td class="td-left">{{ curso.nombrecurso }}</td><td class="td-right">{{ curso.fechafin|date:"Y" }}</td></tr></table>
+        <span class="item-sub">{{ curso.entidadpatrocinadora }} ({{ curso.totalhoras }} hrs)</span>
+        <div class="item-desc">{{ curso.descripcioncurso }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if acad %}
+    <h3>Productos Académicos</h3>
+    {% for item in acad %}
+    <div class="item">
+        <div class="td-left" style="margin-bottom:5px;">{{ item.nombrerecurso }}</div>
+        <span class="item-sub">Tipo: {{ item.clasificador }}</span>
+        <div class="item-desc">{{ item.descripcion }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if lab %}
+    <h3>Proyectos Laborales</h3>
+    {% for prod in lab %}
+    <div class="item">
+        <table class="item-table"><tr><td class="td-left">{{ prod.nombreproducto }}</td><td class="td-right">{{ prod.fechaproducto|date:"Y" }}</td></tr></table>
+        <div class="item-desc">{{ prod.descripcion }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if garage %}
+    <h3>Venta de Garage</h3>
+    {% for item in garage %}
+    <div class="item">
+        <table class="item-table"><tr><td class="td-left">{{ item.nombreproducto }}</td><td class="td-right">${{ item.valordelbien }}</td></tr></table>
+        <span class="item-sub">Estado: {{ item.estadoproducto }}</span>
+        <div class="item-desc">{{ item.descripcion }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if recos %}
+    <h3>Logros y Reconocimientos</h3>
+    {% for reco in recos %}
+    <div class="item">
+        <table class="item-table"><tr><td class="td-left">{{ reco.descripcionreconocimiento }}</td><td class="td-right">{{ reco.fechareconocimiento|date:"Y" }}</td></tr></table>
+        <span class="item-sub">Entidad: {{ reco.entidadpatrocinadora }}</span>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+</body>
+</html>

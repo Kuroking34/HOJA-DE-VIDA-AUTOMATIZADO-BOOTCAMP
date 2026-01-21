@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2 style="margin-bottom: 25px;"><i class="fas fa-store"></i> Venta de Garage</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px;">
+        {% for venta in perfil.ventagarage_set.all %}
+            {% if venta.activarparaqueseveaenfront %}
+            <div class="card" style="border-left: 5px solid #10b981; display: flex; flex-direction: column;">
+                
+                {% if venta.documento_interes %}
+                <div style="width: 100%; height: 200px; overflow: hidden; border-radius: 10px; margin-bottom: 15px; background: #f3f4f6;">
+                    <img src="{{ venta.documento_interes.url }}" alt="{{ venta.nombreproducto }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                {% endif %}
+                
+                <div style="flex-grow: 1;">
+                    <h3 style="margin-top: 0; font-size: 1.2rem;">{{ venta.nombreproducto }}</h3>
+                    
+                    <span class="tag-category">
+                        {{ venta.estadoproducto }}
+                    </span>
+
+                    <p style="margin: 10px 0; opacity: 0.9; line-height: 1.5;">{{ venta.descripcion }}</p>
+                </div>
+                
+                <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 15px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 1.4rem; font-weight: 700; color: #10b981;">
+                        ${{ venta.valordelbien }}
+                    </span>
+
+                    {% if venta.documento_interes %}
+                    <a href="{{ venta.documento_interes.url }}" target="_blank" class="btn-card-action">
+                        <i class="fas fa-eye"></i> Ver Detalle
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        {% empty %}
+            <div class="card"><p>No hay artículos disponibles.</p></div>
+        {% endfor %}
+    </div>
+{% endblock %}
