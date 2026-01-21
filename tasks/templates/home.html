@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4" style="font-size: 3rem;">
+                <i data-lucide="layout-dashboard" style="width: 48px; height: 48px; vertical-align: middle;"></i>
+                Panel de Control
+            </h1>
+            
+            {% if info_personal %}
+                <div class="alert alert-success mb-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h4 class="mb-2">
+                                <i data-lucide="check-circle" style="width: 24px; height: 24px; vertical-align: middle;"></i>
+                                ¡Bienvenido/a, {{ info_personal.nombre_completo }}!
+                            </h4>
+                            <p class="mb-3" style="font-size: 1.1rem;">{{ info_personal.titulo_profesional }}</p>
+                            <a href="{% url 'cv_publico' user.username %}" class="btn btn-primary" target="_blank">
+                                <i data-lucide="eye" style="width: 18px; height: 18px; vertical-align: middle;"></i>
+                                Ver mi CV Público
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-warning mb-4">
+                    <h4 class="mb-2">
+                        <i data-lucide="alert-triangle" style="width: 24px; height: 24px; vertical-align: middle;"></i>
+                        Completa tu información personal
+                    </h4>
+                    <p class="mb-3">Primero debes agregar tu información personal para comenzar a construir tu CV profesional.</p>
+                    <a href="{% url 'editar_info_personal' %}" class="btn btn-warning">
+                        <i data-lucide="edit" style="width: 18px; height: 18px; vertical-align: middle;"></i>
+                        Completar Perfil Ahora
+                    </a>
+                </div>
+            {% endif %}
+            
+            <div class="row mt-5 g-4">
+                <!-- Información Personal -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i data-lucide="user-circle" style="width: 48px; height: 48px; color: var(--accent-cyan);"></i>
+                            </div>
+                            <h5 class="card-title">Información Personal</h5>
+                            <p class="card-text">Edita tu nombre, título profesional, datos de contacto y más.</p>
+                            <a href="{% url 'editar_info_personal' %}" class="btn btn-primary w-100 mt-3">
+                                <i data-lucide="edit-3" style="width: 16px; height: 16px; vertical-align: middle;"></i>
+                                Editar Perfil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experiencia Laboral -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i data-lucide="briefcase" style="width: 48px; height: 48px; color: var(--accent-purple);"></i>
+                            </div>
+                            <h5 class="card-title">Experiencia Laboral</h5>
+                            <p class="card-text">Gestiona tus trabajos anteriores y experiencia profesional.</p>
+                            <a href="{% url 'lista_experiencias' %}" class="btn btn-primary w-100 mt-3">
+                                <i data-lucide="briefcase" style="width: 16px; height: 16px; vertical-align: middle;"></i>
+                                Administrar ({{ experiencias.count }})
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Educación -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i data-lucide="graduation-cap" style="width: 48px; height: 48px; color: var(--accent-pink);"></i>
+                            </div>
+                            <h5 class="card-title">Educación</h5>
+                            <p class="card-text">Administra tu formación académica, títulos y certificados.</p>
+                            <a href="{% url 'lista_educacion' %}" class="btn btn-primary w-100 mt-3">
+                                <i data-lucide="book-open" style="width: 16px; height: 16px; vertical-align: middle;"></i>
+                                Administrar ({{ educacion.count }})
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Habilidades -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i data-lucide="zap" style="width: 48px; height: 48px; color: var(--accent-cyan);"></i>
+                            </div>
+                            <h5 class="card-title">Habilidades</h5>
+                            <p class="card-text">Define tus competencias técnicas y niveles de dominio.</p>
+                            <a href="{% url 'lista_habilidades' %}" class="btn btn-primary w-100 mt-3">
+                                <i data-lucide="cpu" style="width: 16px; height: 16px; vertical-align: middle;"></i>
+                                Administrar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyectos -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i data-lucide="rocket" style="width: 48px; height: 48px; color: var(--accent-purple);"></i>
+                            </div>
+                            <h5 class="card-title">Proyectos</h5>
+                            <p class="card-text">Muestra tus proyectos más destacados y trabajos realizados.</p>
+                            <a href="{% url 'lista_proyectos' %}" class="btn btn-primary w-100 mt-3">
+                                <i data-lucide="folder" style="width: 16px; height: 16px; vertical-align: middle;"></i>
+                                Administrar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Certificaciones -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i data-lucide="award" style="width: 48px; height: 48px; color: var(--accent-pink);"></i>
+                            </div>
+                            <h5 class="card-title">Certificaciones</h5>
+                            <p class="card-text">Registra tus certificados profesionales y cursos completados.</p>
+                            <a href="{% url 'lista_certificaciones' %}" class="btn btn-primary w-100 mt-3">
+                                <i data-lucide="award" style="width: 16px; height: 16px; vertical-align: middle;"></i>
+                                Administrar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Reinicializar iconos después de cargar el contenido
+    document.addEventListener('DOMContentLoaded', function() {
+        lucide.createIcons();
+    });
+</script>
+{% endblock %}
