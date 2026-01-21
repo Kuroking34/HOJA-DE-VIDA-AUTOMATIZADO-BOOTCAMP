@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Reconocimientos{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">🏆 Reconocimientos</h2>
+
+{% if reconocimientos %}
+<div class="row">
+
+    {% for r in reconocimientos %}
+    <div class="col-12 mb-4">
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+
+                <!-- TIPO DE RECONOCIMIENTO -->
+                <h5 class="mb-3 text-primary fw-bold">
+                    <strong>Tipo de reconocimiento:</strong> {{ r.tiporeconocimiento }}
+                </h5>
+
+                <!-- DESCRIPCIÓN DEL RECONOCIMIENTO -->
+                {% if r.descripcionreconocimiento %}
+                <p class="mb-3">
+                    <strong>Descripción del reconocimiento:</strong><br>
+                    {{ r.descripcionreconocimiento }}
+                </p>
+                {% endif %}
+
+                <!-- DATOS + CERTIFICADO EN DOS COLUMNAS -->
+                <div class="row">
+
+                    <!-- IZQUIERDA (DATOS) -->
+                    <div class="col-md-7">
+                        <p class="mb-2">
+                            <strong>Fecha del reconocimiento:</strong><br>
+                            {{ r.fechareconocimiento }}
+                        </p>
+
+                        {% if r.entidadpatrocinadora %}
+                        <p class="mb-2">
+                            <strong>Entidad patrocinadora:</strong><br>
+                            {{ r.entidadpatrocinadora }}
+                        </p>
+                        {% endif %}
+
+                        {% if r.nombrecontactoauspicia %}
+                        <p class="mb-2">
+                            <strong>Nombre del contacto que auspicia:</strong><br>
+                            {{ r.nombrecontactoauspicia }}
+                        </p>
+                        {% endif %}
+
+                        {% if r.telefonocontactoauspicia %}
+                        <p class="mb-2">
+                            <strong>Teléfono del contacto:</strong><br>
+                            {{ r.telefonocontactoauspicia }}
+                        </p>
+                        {% endif %}
+                    </div>
+
+                    <!-- DERECHA (CERTIFICADO) -->
+                    <div class="col-md-5 border-start text-center">
+
+                        {% if r.rutacertificado %}
+                            <p class="text-muted small mb-2">
+                                Certificado / Diploma:
+                            </p>
+
+                            <a href="{{ r.rutacertificado }}" target="_blank">
+                                <img
+                                    src="{{ r.rutacertificado }}"
+                                    alt="Certificado del reconocimiento"
+                                    style="max-width: 100%; max-height: 260px;"
+                                    class="rounded border"
+                                >
+                            </a>
+
+                            <!-- BOTÓN -->
+                            <div class="mt-3">
+                                <a href="{{ r.rutacertificado }}" target="_blank" class="btn btn-sm btn-primary">
+                                    🔍 Ver certificado en grande
+                                </a>
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+{% else %}
+<p>No hay reconocimientos registrados.</p>
+{% endif %}
+
+{% endblock %}
