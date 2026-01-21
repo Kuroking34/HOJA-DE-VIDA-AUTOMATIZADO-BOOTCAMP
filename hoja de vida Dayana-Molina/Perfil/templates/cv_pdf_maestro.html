@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Configuración de página y renderizado nítido */
+        @page { 
+            size: letter; 
+            margin: 1.5cm; 
+        }
+        body { 
+            /* Fuente del sistema para máxima nitidez */
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            color: #2d2d2d; 
+            line-height: 1.4; 
+            font-size: 9.5pt; 
+            -webkit-font-smoothing: antialiased; /* Mejora nitidez en PDF */
+            margin: 0;
+            padding: 0;
+        }
+        
+        .section-title { 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            font-size: 10.5pt; 
+            color: #ad1457; 
+            background-color: #fdf2f8; 
+            padding: 6px 12px; 
+            margin-top: 18px; /* Mayor separación entre secciones */
+            margin-bottom: 8px;
+            border-left: 5px solid #ad1457;
+            page-break-after: avoid;
+        }
+
+        .header-table { width: 100%; border-bottom: 2.5px solid #ad1457; margin-bottom: 15px; }
+        .name { font-size: 22pt; font-weight: 800; color: #ad1457; text-transform: uppercase; letter-spacing: -0.5px; }
+        .photo { width: 85px; height: 85px; border-radius: 50%; border: 2px solid #f8bbd0; object-fit: cover; }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        .label { font-weight: 600; width: 28%; color: #ad1457; vertical-align: top; padding: 4px 0; }
+        .value { width: 72%; padding: 4px 0; color: #333; }
+
+        .item-box { 
+            margin-bottom: 12px; /* Más espacio entre cada ítem */
+            border-bottom: 1px solid #f0f0f0; 
+            padding-bottom: 8px; 
+            page-break-inside: avoid; 
+        }
+        .item-title { font-weight: 700; font-size: 10.5pt; color: #1a1a1a; }
+        .item-sub { color: #d81b60; font-weight: 600; font-size: 9.5pt; margin-bottom: 2px; }
+        .description-text { font-size: 9pt; color: #444; margin-top: 4px; text-align: justify; }
+        
+        .contact-box { 
+            font-size: 8.5pt; 
+            color: #555; 
+            background: #f9f9f9; 
+            padding: 6px; 
+            margin-top: 6px; 
+            border-radius: 4px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <table class="header-table">
+        <tr>
+            <td width="80%">
+                <div class="name">{{ perfil.nombres }} {{ perfil.apellidos }}</div>
+                <div style="margin-top: 6px; color: #555;">
+                    <strong>Cédula:</strong> {{ perfil.numerocedula }} | <strong>Nacionalidad:</strong> {{ perfil.nacionalidad }}<br>
+                    <strong>Email:</strong> {{ perfil.email_contacto }} | <strong>Web:</strong> {{ perfil.sitioweb|default:"N/A" }}
+                </div>
+            </td>
+            <td width="20%" style="text-align: right;">
+                {% if foto_pdf %}
+                    <img src="{{ foto_pdf }}" class="photo">
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <div class="section-title">Perfil Profesional</div>
+    <div style="text-align: justify; margin-bottom: 12px; padding: 0 4px;">{{ perfil.descripcionperfil }}</div>
+
+    <div class="section-title">Información Detallada</div>
+    <table class="data-table">
+        <tr>
+            <td class="label">Nacimiento:</td>
+            <td class="value">{{ perfil.lugarnacimiento }} ({{ perfil.fechanacimiento|date:"d/m/Y" }})</td>
+        </tr>
+        <tr>
+            <td class="label">Género / Estado Civil:</td>
+            <td class="value">{{ perfil.sexo }} / {{ perfil.estadocivil }}</td>
+        </tr>
+        <tr>
+            <td class="label">Licencia / Contacto:</td>
+            <td class="value">Cat: {{ perfil.licenciaconducir }} | Telf: {{ perfil.telefonofijo }} / {{ perfil.telefonoconvencional }}</td>
+        </tr>
+        <tr>
+            <td class="label">Domicilio:</td>
+            <td class="value">{{ perfil.direcciondomiciliaria }}</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Experiencia Laboral</div>
+    {% for exp in items %}
+    <div class="item-box">
+        <div class="item-title">{{ exp.cargodesempenado }}</div>
+        <div class="item-sub">{{ exp.nombrempresa }} — {{ exp.lugarempresa }}</div>
+        <div style="font-size: 8.5pt; color: #777; font-weight: 500;">{{ exp.fechainiciogestion|date:"M Y" }} - {% if exp.fechafingestion %}{{ exp.fechafingestion|date:"M Y" }}{% else %}Actualidad{% endif %}</div>
+        <div class="description-text"><strong>Funciones:</strong> {{ exp.descripcionfunciones }}</div>
+        <div class="contact-box">
+            <strong>Contacto Empresa:</strong> {{ exp.nombrecontactoempresarial }} | <strong>Telf:</strong> {{ exp.telefonocontactoempresarial }}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="section-title">Producción Profesional y Académica</div>
+    {% for pl in productos_laborales %}
+        <div class="item-box">
+            <div class="item-title">Laboral: {{ pl.nombreproducto }}</div>
+            <div class="description-text">{{ pl.descripcion }}</div>
+        </div>
+    {% endfor %}
+    {% for pa in productos %}
+        <div class="item-box">
+            <div class="item-title">Académico: {{ pa.nombrerecurso }}</div>
+            <div class="description-text">{{ pa.descripcion }}</div>
+        </div>
+    {% endfor %}
+
+    <div class="section-title">Formación Continua</div>
+    {% for curso in cursos %}
+    <div class="item-box">
+        <div class="item-title">{{ curso.nombrecurso }} ({{ curso.totalhoras }} Horas)</div>
+        <div class="item-sub">{{ curso.entidadpatrocinadora }}</div>
+        <div style="font-size: 8.5pt; color: #777;">{{ curso.fechainicio|date:"d/m/Y" }} - {{ curso.fechafin|date:"d/m/Y" }}</div>
+        <div class="description-text">{{ curso.descripcioncurso }}</div>
+    </div>
+    {% endfor %}
+
+    {% if reconocimientos %}
+    <div class="section-title">Reconocimientos y Honores</div>
+    {% for rec in reconocimientos %}
+    <div class="item-box">
+        <div class="item-title">{{ rec.tiporeconocimiento }} ({{ rec.fechareconocimiento|date:"Y" }})</div>
+        <div class="item-sub">{{ rec.entidadpatrocinadora }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+</body>
+</html>
