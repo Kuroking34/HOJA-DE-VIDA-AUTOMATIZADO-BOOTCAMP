@@ -1,0 +1,576 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.02em;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    animation: enhance-header linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100px;
+    border-bottom: 1px solid #262626;
+}
+
+a {
+    color: #727272;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+#Inicio {
+    scroll-margin-top: 150px;
+}
+
+.span_JP {
+    font-size: 16px;
+}
+
+.vinculos {
+    display: flex;
+    justify-content: center;
+    gap: 140px;
+    padding: 10px;
+    height: 25px;
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+}
+
+.vinculos_pagina {
+    display: flex;
+    gap: 25px;
+}
+
+.vinculo_inicio {
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.vinculo_inicio:hover {
+    color: #fff;
+}
+
+.span_JP {
+    color: #FABA00;
+}
+
+.principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 0px 20px;
+    text-align: center;
+    padding-bottom: 20vh;
+}
+
+
+
+.titulo_principal {
+    font-size: 40px;
+    font-weight: bold;
+    color: #FABA00;
+    margin: 0 0 10px;
+}
+
+.titulo_secundario {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 0 0 20px 0;
+}
+
+.buttons_principal {
+    padding: 10px;
+    display: flex;
+    gap: 14px;
+
+}
+
+.btn-linkedin, .btn-github {
+    color: #fff;
+    background-color: #165DFB;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, color 0.2s ease, transform 0.3s ease;
+    font-size: 14px;
+}
+
+.icons_principal {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+}
+
+.flechita {
+    display: inline-block;
+    transition: transform 0.3s ease-in-out;
+}
+
+.btn-github:hover, .btn-linkedin:hover {
+    background-color: #0D47A1;
+    color: #fff;
+}
+
+.btn-linkedin:hover .flechita, .btn-github:hover .flechita {
+    transform: translateX(4px);
+}
+
+.light-mode {
+    background-color: #FFFFFF;
+    color: #111; 
+}
+
+.light-mode .vinculo_inicio:hover {
+    color: #000;
+}
+
+.light-mode .titulo_principal {
+    color: rgb(45, 163, 237);
+}
+
+.light-mode header {
+    border-bottom: 1px solid #ccc;
+}
+
+.light-mode a {
+    color: #727272;
+}
+
+.light-mode .principal {
+    background-color: #ffffff;
+}
+
+.light-mode .btn-linkedin,
+.light-mode .btn-github {
+    background-color: #F7DF1E;
+    color: #111; 
+}
+
+.light-mode .btn-linkedin:hover,
+.light-mode .btn-github:hover {
+    background-color: #E5C300;
+    color: #111;
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+#theme-toggle svg {
+    stroke: currentColor; 
+    color: #FABA00;
+    width: 24px;
+    height: 24px;
+}
+
+.light-mode #theme-toggle svg {
+    color: rgb(45, 163, 237); 
+}
+
+.light-mode .span_JP {
+    color: rgb(45, 163, 237);
+}
+@keyframes enhance-header {
+    to {
+        backdrop-filter: blur(10px);
+        color: black;
+    }
+}
+
+/* Seccion sobre mi */
+
+.sobremi {
+    background-color: #111111;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.light-mode .sobremi {
+    background-color: #fafafa;
+}
+
+.contenedor-seccion {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.subtitulo-amarillo {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.subtitulo-amarillo span {
+    color: #FABA00;
+}
+
+.light-mode .subtitulo-amarillo span {
+    color: rgb(45, 163, 237);
+}
+
+.descripcion-sobre-mi {
+    font-size: 18px;
+    line-height: 1.6;
+    width: 70vh;
+}
+
+/* Estilo de Tarjetas (Cards) */
+.card-experiencia, .card-proyecto, .card-certificado {
+    background-color: #161616;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.card-proyecto:hover, .card-certificado:hover {
+    transform: translateY(-5px);
+    border-color: #FABA00;
+}
+
+.grid-proyectos, .grid-certificados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* Ajustes para la Grid de Proyectos */
+.grid-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Estilo mejorado de la tarjeta */
+.card-proyecto {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.light-mode .proyectos{
+    background-color: #ffffff;
+}
+
+.light-mode .card-proyecto {
+    background-color: #f0f0f0;
+    border-color: #e0e0e0;
+}
+
+.card-proyecto:hover {
+    border-color: #FABA00;
+    background-color: #1c1c1c;
+}
+
+.light-mode .card-proyecto:hover {
+    border-color: rgb(45, 163, 237);
+    background-color: #f0f0f0;
+}
+
+.proyecto-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.tag {
+    background: #262626;
+    color: #eee;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.light-mode .tag {
+    background-color: #ddd;
+    color: #333;
+}
+
+.link-github {
+    color: #FABA00 !important; /* Forzamos el color amarillo */
+    font-weight: bold;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+.light-mode .link-github {
+    color: rgb(45, 163, 237) !important;
+}
+
+.link-github:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+}
+
+.certificaciones {
+    background-color: #111111;
+}
+
+.card-certificado {
+    transition: all 0.3s ease;
+}
+
+.light-mode .certificaciones {
+    background-color: #fafafa;
+}
+
+.light-mode .card-certificado {
+    background-color: #f0f0f0;
+    border-color: #e0e0e0;
+}
+
+.light-mode .card-certificado:hover {
+    border-color: rgb(45, 163, 237);
+    background-color: #f0f0f0;
+}
+
+.btn-ver-cert {
+    display: inline-block;
+    color: #FABA00 !important; 
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+}
+
+.light-mode .btn-ver-cert {
+    color: rgb(45, 163, 237) !important; 
+}
+
+/* Seccion contacto */
+
+.contacto {
+    background-color: #0A0A0A;
+    padding: 80px 20px;
+}
+
+.contacto-flex {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Responsivo */
+}
+
+.contacto-info{
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.contacto-texto {
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.contacto-links-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;       
+    justify-content: center;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column; /* Cambiamos a columna para centrar icono arriba y texto abajo */
+    align-items: center;    /* Centra todo el contenido internamente */
+    text-align: center;     /* Centra el texto */
+    background: #161616;
+    border: 1px solid #262626;
+    padding: 20px;
+    border-radius: 12px;
+    min-width: 280px;       /* Tamaño normal constante */
+    transition: all 0.5s ease;
+}
+
+.label {
+    display: block;
+    font-size: 12px;
+    color: #727272;
+}
+
+.valor {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* --- MODO CLARO --- */
+.light-mode .contacto { background-color: #FFFFFF; }
+.light-mode .info-item {
+    background: #f9f9f9;
+    border-color: #eee;
+}
+
+section, 
+.card-experiencia, 
+.card-proyecto, 
+.card-certificado, 
+.tag, 
+header, 
+.span_JP, 
+.subtitulo-amarillo span,
+.link-github,
+svg {
+    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, stroke 0.5s ease;
+}
+
+.footer-pagina {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #0A0A0A; /* Color de fondo oscuro principal */
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.linea-divisoria {
+    max-width: 900px;
+    height: 1px;
+    background-color: #262626; /* Color de la línea en modo oscuro */
+    margin: 0 auto 30px auto;
+    transition: background-color 0.5s ease;
+}
+
+.footer-pagina p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #727272; /* Color gris suave como en la imagen */
+    margin: 0;
+}
+
+/* --- MODO CLARO --- */
+.light-mode .footer-pagina {
+    background-color: #FFFFFF;
+}
+
+.light-mode .linea-divisoria {
+    background-color: #eeeeee; /* Línea más clara para modo blanco */
+}
+
+.light-mode .footer-pagina p {
+    color: #888888;
+}
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+    .vinculos {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 10px;
+    }
+
+    .vinculos_pagina {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    /* TITULOS */
+    .titulo_principal,
+    .titulo_secundario {
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
+    /* SOBRE MI */
+    .descripcion-sobre-mi {
+        width: 100%;
+        font-size: 16px;
+        padding: 0;
+    }
+
+    /* BOTONES */
+    .buttons_principal {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .btn-linkedin,
+    .btn-github {
+        width: 85%;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    /* CONTACTO */
+    .contacto-links-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .info-item {
+        width: 100%;
+        max-width: 360px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .titulo_principal,
+    .titulo_secundario {
+        font-size: 22px;
+    }
+
+    .subtitulo-amarillo {
+        font-size: 24px;
+    }
+
+    .btn-linkedin,
+    .btn-github {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .info-item {
+        padding: 15px;
+    }
+}
+
+/* === FIX SEPARACIÓN VISUAL DE SECCIONES (SOLO CLARO) === */
+/* 
+.light-mode section {
+    min-height: 100vh;
+    padding-top: 80px;
+    padding-bottom: 80px;
+} */
+
+
