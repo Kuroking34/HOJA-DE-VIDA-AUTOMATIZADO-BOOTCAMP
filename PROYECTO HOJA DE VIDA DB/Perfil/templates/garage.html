@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Venta de Garage | {{ perfil.nombres }}{% endblock %}
+
+{% block content %}
+<style>
+    .garage-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background: #fff;
+    }
+
+    .garage-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.1) !important;
+    }
+
+    .product-image-container {
+        height: 220px;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-image-placeholder {
+        color: #adb5bd;
+        font-size: 4rem;
+    }
+
+    .price-tag {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #198754;
+    }
+
+    .status-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        z-index: 10;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .status-Bueno { background-color: #d1e7dd; color: #0f5132; }
+    .status-Regular { background-color: #fff3cd; color: #664d03; }
+
+    .card-buttons-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Animación simple para el aviso de copiado */
+    .copy-toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #198754;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        display: none;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+
+<div id="copyToast" class="copy-toast">
+    <i class="bi bi-check-circle-fill me-2"></i> ¡Correo copiado con éxito!
+</div>
+
+<div class="row mb-5 pt-4">
+    <div class="col-md-8">
+        <h1 class="fw-bold"><i class="bi bi-tag-fill text-success me-2"></i> Venta de Garage</h1>
+        <p class="text-muted">Artículos disponibles para la venta. Precios negociables.</p>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    {% for item in datos %}
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card garage-card shadow-sm h-100 position-relative">
+            <span class="status-badge status-{{ item.estadoproducto }}">
+                {{ item.estadoproducto }}
+            </span>
+
+            <div class="product-image-container">
+                {% if item.documento_interes %}
+                    <img src="{{ item.documento_interes.url }}" alt="{{ item.nombreproducto }}" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'text-center\'><i class=\'bi bi-file-earmark-pdf fs-1 text-primary\'></i><br><small class=\'text-muted\'>Ver PDF abajo</small></div>';">
+                {% else %}
+                    <div class="product-image-placeholder">
+                        <i class="bi bi-image"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="card-body d-flex flex-column p-3">
+                <h5 class="fw-bold text-dark mb-1">{{ item.nombreproducto }}</h5>
+                <p class="text-muted small flex-grow-1 mb-3">{{ item.descripcion }}</p>
+                
+                <div class="mt-auto">
+                    <div class="mb-3">
+                        <span class="price-tag">${{ item.valordelbien }}</span>
+                    </div>
+
+                    <div class="card-buttons-container">
+                        <button onclick="copyEmail('{{ item.idperfilconqueestaactivo.email_contacto }}')" 
+                                class="btn btn-dark btn-sm w-100 py-2 shadow-sm">
+                            <i class="bi bi-clipboard-check me-2"></i> Copiar Correo
+                        </button>
+
+                        {% if item.documento_interes %}
+                        <a href="{{ item.documento_interes.url }}" 
+                           target="_blank" 
+                           class="btn btn-outline-success btn-sm w-100 py-2">
+                           <i class="bi bi-eye me-2"></i> Ver Detalles/PDF
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <div class="display-1 text-light"><i class="bi bi-shop"></i></div>
+        <p class="text-muted mt-3">No hay artículos disponibles por ahora.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function copyEmail(email) {
+    if (!email || email === 'None') {
+        alert("Lo siento, no hay un correo configurado para este perfil.");
+        return;
+    }
+
+    navigator.clipboard.writeText(email).then(() => {
+        const toast = document.getElementById('copyToast');
+        toast.style.display = 'block';
+        
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 3000);
+    }).catch(err => {
+        console.error('Error al copiar: ', err);
+        // Fallback en caso de que el navegador bloquee el portapapeles
+        alert("Copia mi correo: " + email);
+    });
+}
+</script>
+
+{% endblock %}
