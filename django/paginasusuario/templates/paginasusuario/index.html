@@ -1,0 +1,169 @@
+{% load static %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Vida - {{ datos.nombres }}</title> 
+    <link rel="stylesheet" href="{% static 'paginasusuario/css/styles.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'paginasusuario/img/uleam.ico' %}">
+    <script src="{% static 'paginasusuario/js/script.js' %}" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <header>
+        
+        <nav class="vinculos">
+            <span class="span_JP">JP</span>
+
+            <div class="vinculos_pagina">
+                <a class="vinculo_inicio" href="#Inicio">Inicio</a>
+                <a class="vinculo_inicio" href="#Sobre-mí">Sobre mí</a>
+                <a class="vinculo_inicio" href="#Proyectos">Proyectos</a>
+                <a class="vinculo_inicio" href="#Certificaciones">Certificaciones</a>
+            </div>
+
+            <div class="theme-switch">
+                <button id="theme-toggle">
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-moon" style="display: none;"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg>
+                    
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-sun" style="display: inline-block;"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="principal">
+        <h1 id="Inicio" class="titulo_principal">Software Engineer</h1>
+        <h2 class="titulo_secundario">{{ datos.nombres }} {{ datos.apellidos }}</h2>
+
+        <p>Frontend Developer</p>
+
+        <div class="buttons_principal">
+            <a href="https://www.linkedin.com/in/julean-pilligua/" class="btn-linkedin" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-brand-linkedin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 2a5 5 0 0 1 5 5v10a5 5 0 0 1 -5 5h-10a5 5 0 0 1 -5 -5v-10a5 5 0 0 1 5 -5zm-9 8a1 1 0 0 0 -1 1v5a1 1 0 0 0 2 0v-5a1 1 0 0 0 -1 -1m6 0a3 3 0 0 0 -1.168 .236l-.125 .057a1 1 0 0 0 -1.707 .707v5a1 1 0 0 0 2 0v-3a1 1 0 0 1 2 0v3a1 1 0 0 0 2 0v-3a3 3 0 0 0 -3 -3m-6 -3a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1" /></svg>
+                Linkedin <span class="flechita">➔</span>
+            </a>
+
+            <a href="https://github.com/Compl1cadou" class="btn-github" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-brand-github"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5.315 2.1c.791 -.113 1.9 .145 3.333 .966l.272 .161l.16 .1l.397 -.083a13.3 13.3 0 0 1 4.59 -.08l.456 .08l.396 .083l.161 -.1c1.385 -.84 2.487 -1.17 3.322 -1.148l.164 .008l.147 .017l.076 .014l.05 .011l.144 .047a1 1 0 0 1 .53 .514a5.2 5.2 0 0 1 .397 2.91l-.047 .267l-.046 .196l.123 .163c.574 .795 .93 1.728 1.03 2.707l.023 .295l.007 .272c0 3.855 -1.659 5.883 -4.644 6.68l-.245 .061l-.132 .029l.014 .161l.008 .157l.004 .365l-.002 .213l-.003 3.834a1 1 0 0 1 -.883 .993l-.117 .007h-6a1 1 0 0 1 -.993 -.883l-.007 -.117v-.734c-1.818 .26 -3.03 -.424 -4.11 -1.878l-.535 -.766c-.28 -.396 -.455 -.579 -.589 -.644l-.048 -.019a1 1 0 0 1 .564 -1.918c.642 .188 1.074 .568 1.57 1.239l.538 .769c.76 1.079 1.36 1.459 2.609 1.191l.001 -.678l-.018 -.168a5.03 5.03 0 0 1 -.021 -.824l.017 -.185l.019 -.12l-.108 -.024c-2.976 -.71 -4.703 -2.573 -4.875 -6.139l-.01 -.31l-.004 -.292a5.6 5.6 0 0 1 .908 -3.051l.152 -.222l.122 -.163l-.045 -.196a5.2 5.2 0 0 1 .145 -2.642l.1 -.282l.106 -.253a1 1 0 0 1 .529 -.514l.144 -.047l.154 -.03z" /></svg>
+                Github <span class="flechita">➔</span>
+            </a>
+        </div>
+
+        <div class="icons_principal">
+            <img src="{% static 'paginasusuario/img/html-5.svg' %}" alt="HTML5" width="20px">
+            <img src="{% static 'paginasusuario/img/css.svg' %}" alt="CSS" width="20px">
+            <img src="{% static 'paginasusuario/img/javascript.svg' %}" alt="JS" width="20px">
+            <img src="{% static 'paginasusuario/img/git.svg' %}" alt="Git" width="20px">
+        </div>
+
+    </section>
+        
+    <section id="Sobre-mí" class="sobremi">
+        <div class="contenedor-seccion">
+            <h2 class="subtitulo-amarillo">Sobre <span>mí</span></h2>
+            <div class="descripcion-sobre-mi">
+                <p>Ingeniero de Software especializado en Frontend.</p>
+                <p>Actualmente me encuentro estudiando en la Universidad Laica Eloy Alfaro de Manabí.</p>
+                <p>Tengo 18 años y resido en Manta, Manabí, Ecuador</p>
+            </div>
+        </div>
+    </section>
+
+    {% if experiencias %}
+    <section id="Experiencia" class="experiencia">
+        <div class="contenedor-seccion">
+            <h2 class="subtitulo-amarillo">Experiencia <span>Profesional</span></h2>
+            {% for exp in experiencias %}
+            <div class="card-experiencia">
+                <div class="card-header">
+                    <h3>{{ exp.cargo_desempenado }}</h3>
+                    <span class="fecha">{{ exp.fecha_inicio|date:"Y" }} - {% if exp.fecha_fin %}{{ exp.fecha_fin|date:"Y" }}{% else %}Presente{% endif %}</span>
+                </div>
+                <p class="empresa">{{ exp.nombre_empresa }}</p>
+                <p class="funciones">{{ exp.descripcion_funciones }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section id="Proyectos" class="proyectos">
+        <div class="contenedor-seccion">
+            <h2 class="subtitulo-amarillo">Proyectos <span>Destacados</span></h2>
+            <div class="grid-proyectos">
+                {% for proyecto in proyectos %}
+                <div class="card-proyecto">
+                    <h3>{{ proyecto.nombre_recurso }}</h3>
+                    <p>{{ proyecto.descripcion }}</p>
+                    
+                    <div class="proyecto-footer">
+                        <span class="tag">{{ proyecto.clasificador }}</span>
+                        {% if proyecto.ruta_recurso %}
+                        <a href="{{ proyecto.ruta_recurso }}" target="_blank" class="link-github">Página web ➔</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="Certificaciones" class="certificaciones">
+        <div class="contenedor-seccion">
+            <h2 class="subtitulo-amarillo">Certificaciones y <span>Logros</span></h2>
+            <div class="grid-certificados">
+                {% for cert in certificados %}
+                <div class="card-certificado">
+                    <h3>{{ cert.nombre }}</h3>
+                    <p>Fecha: {{ cert.fecha|date:"M Y" }}</p>
+                    {% if cert.archivo %}
+                        <a href="{{ cert.archivo.url }}" target="_blank" class="btn-ver-cert">
+                            Ver Certificado ➔
+                        </a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="Contacto" class="contacto">
+        <div class="contenedor-seccion">
+            <div class="contacto-flex">
+                <div class="contacto-info">
+                    <h2 class="subtitulo-amarillo"><span>Contactame</span></h2>
+                    <p class="contacto-texto">
+                        ¿Tienes un proyecto en mente o quieres colaborar? No dudes en contactarme. 
+                        Estoy siempre abierto a nuevas oportunidades y conversaciones interesantes.
+                    </p>
+                    
+                    <div class="contacto-links-container">
+                        <div class="info-item">
+                            <div class="icon-box">📧</div>
+                            <div>
+                                <span class="label">Email</span>
+                                <span class="valor">juleanpilliguadev@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="icon-box">📞</div>
+                            <div>
+                                <span class="label">Teléfono</span>
+                                <span class="valor">+593 95 950 0620</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-pagina">
+        <div class="linea-divisoria"></div>
+        <p>© 2026 {{ datos.nombres }} {{ datos.apellidos }}. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

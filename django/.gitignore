@@ -1,0 +1,20 @@
+# Entorno virtual (Usa el nombre de tu carpeta, venv o env)
+venv/
+env/
+
+# Base de datos local
+db.sqlite3
+
+# Archivos de sistema y editores
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Estáticos y Media (Muy importante para Render)
+staticfiles/
+media/
+
+.env
