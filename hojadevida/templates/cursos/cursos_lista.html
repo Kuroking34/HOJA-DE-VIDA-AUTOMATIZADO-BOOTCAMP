@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<div class="header-section" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div>
+        <h2 class="decorative" style="margin: 0;">Formación y Cursos</h2>
+        <p style="color: var(--accent-soft); font-weight: 600; margin-top: 5px; margin-left: 2px;">{{ perfil.nombre_completo }}</p>
+    </div>
+    <a href="{% url 'crear_curso' %}" class="btn">
+        <span style="margin-right: 8px;">+</span> Agregar curso
+    </a>
+</div>
+
+<div class="section-box">
+
+    {% if cursos %}
+        <div class="bento-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+            {% for curso in cursos %}
+                <div class="info-card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--accent-soft); margin-bottom: 0;">
+                    
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                            <span style="font-size: 1.8rem;">🎓</span>
+                            <span style="background: #fdfaf9; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border-light); font-size: 0.75rem; font-weight: 800; color: var(--accent-soft); text-transform: uppercase;">
+                                {{ curso.totalhoras }} Horas
+                            </span>
+                        </div>
+
+                        <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 15px; line-height: 1.4;">
+                            {{ curso.nombrecurso }}
+                        </h3>
+
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <p style="margin: 0; font-size: 0.95rem; color: #666; display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.1rem;">🗓️</span> 
+                                <strong>Periodo:</strong> {{ curso.fechainicio }} - {{ curso.fechafin|default:"Actual" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-light); display: flex; gap: 12px; justify-content: flex-end;">
+                        <a href="{% url 'editar_curso' curso.id %}" class="btn-sm-action edit">
+                            ✎ <span>Editar</span>
+                        </a>
+                        <a href="{% url 'eliminar_curso' curso.id %}" class="btn-sm-action delete">
+                            🗑 <span>Borrar</span>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 60px; background: #fffcfb; border-radius: 20px; border: 1px dashed var(--border-light);">
+            <p style="color: #999; font-size: 1.1rem; margin: 0;">No hay cursos registrados en este perfil.</p>
+        </div>
+    {% endif %}
+
+    <div style="margin-top: 40px; padding-top: 25px; border-top: 1px solid var(--border-light);">
+        <a href="{% url 'inicio_admin' %}" style="text-decoration: none; color: var(--accent-soft); font-weight: 700; display: flex; align-items: center; gap: 8px;">
+            ← Volver al Dashboard
+        </a>
+    </div>
+
+</div>
+
+<style>
+    /* Aseguramos que las tarjetas de curso sigan la estética premium */
+    .info-card {
+        background: white;
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        padding: 30px; /* Espacio para que nada esté pegado al borde */
+        transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(179, 139, 130, 0.12);
+        border-color: var(--accent-soft);
+    }
+
+    .btn-sm-action {
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 10px 18px;
+        border-radius: 12px; /* Redondeado de botones */
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--border-light);
+    }
+
+    .btn-sm-action.edit {
+        background: #fdfaf9;
+        color: var(--accent-dark);
+    }
+
+    .btn-sm-action.delete {
+        background: #fff5f5;
+        color: #a51d2d;
+        border-color: #f5d7d7;
+    }
+
+    .btn-sm-action:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.97);
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,289 @@
+/* ===================== RESET GENERAL ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===================== BODY ===================== */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: white; /* PDF seguro */
+}
+
+/* ===================== CONTENEDOR PRINCIPAL ===================== */
+
+.cv-container {
+    display: table;
+    width: 100%;
+}
+
+.sidebar,
+.main-content {
+    display: table-cell;
+    vertical-align: top;
+}
+
+
+
+/* ===================== COLUMNA IZQUIERDA ===================== */
+.sidebar {
+    width: 32%;
+    background-color: #b38b82;
+    color: white;
+    padding: 30px 20px;
+}
+
+.foto-perfil {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 6px solid white;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.sidebar-title {
+    background-color: #f5e6e3;
+    color: #5a4a4a;
+    font-size: 0.9rem;
+    padding: 5px 15px;
+    margin: 20px 0 10px 0;
+    letter-spacing: 1.5px;
+}
+
+/* ===================== LISTAS ===================== */
+.info-personal-bullets {
+    list-style: disc;
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+.info-personal-bullets li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.info-personal-bullets li::marker {
+    font-size: 1.2em;
+    color: #f5e6e3;
+}
+
+.info-personal {
+    list-style: none;
+}
+
+/* ===================== CONTACTO ===================== */
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: white;
+    color: #D2691E;
+    text-align: center;
+    line-height: 36px;
+    margin-right: 10px;
+}
+
+.contact-item span,
+.contact-item a {
+    font-size: 0.9rem;
+    color: white;
+    text-decoration: none;
+}
+
+/* ===================== COLUMNA DERECHA ===================== */
+.main-content {
+    width: 68%;
+}
+
+.header-right {
+    background-color: #f5e6e3;
+    padding: 50px 40px;
+}
+
+.header-right h1 {
+    font-size: 2.5rem;
+    color: #333;
+}
+
+/* ===================== SECCIONES ===================== */
+.section-main {
+    padding: 0 40px 10px 40px;
+    page-break-inside: auto;
+}
+
+.main-title {
+    font-size: 1.1rem;
+    border-bottom: 2px solid #f5e6e3;
+    margin: 10px 0;
+    padding-bottom: 5px;
+    page-break-after: avoid;
+}
+
+/* ===================== TIMELINE ===================== */
+.timeline-item {
+    border-left: 2px solid #b38b82;
+    margin-left: 10px;
+    padding-left: 20px;
+    padding-bottom: 15px;
+    position: relative;
+
+    page-break-inside: auto;   /* PERMITIR corte */
+    break-inside: auto;
+
+}
+
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background-color: #b38b82;
+    border-radius: 50%;
+}
+
+/* ===================== TEXTO TIMELINE ===================== */
+.timeline-item .puesto,
+.timeline-item .curso-nombre,
+.timeline-item .producto-nombre {
+    font-weight: bold;
+    color: #5a4a4a;
+}
+
+.timeline-item p {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.4;
+
+}
+
+/* ===================== SEPARADOR ===================== */
+.separador-completa {
+    width: 210mm;
+    height: 2px;
+    background-color: #b38b82;
+    margin: 15px 0;
+    page-break-inside: avoid;
+}
+
+/* ===================== CV SOLO DERECHA ===================== */
+.cv-container-solo-derecha {
+    width: 100%;
+    background-color: white;
+    padding: 5mm 10mm;
+}
+
+/* ===================== PRODUCTOS ACADÉMICOS ===================== */
+.productos-academicos {
+    width: 100%;
+    padding: 0 15mm;
+    background-color: white;
+}
+
+.producto-fila {
+    display: flex;
+    gap: 10mm;
+    margin-bottom: 10mm;
+    padding-left: 8mm;
+    position: relative;
+    page-break-inside: auto;
+    break-inside: auto;
+
+}
+
+.producto-fila::before {
+    content: "";
+    position: absolute;
+    left: 3mm;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #b38b82;
+}
+
+.producto-fila::after {
+    content: "";
+    position: absolute;
+    left: 2mm;
+    top: 8mm;
+    width: 8px;
+    height: 8px;
+    background-color: #b38b82;
+    border-radius: 50%;
+}
+
+/* TEXTO */
+.producto-texto {
+    flex: 3;
+    word-break: break-word;
+}
+
+/* IMAGEN */
+.producto-imagen {
+    flex: 2;
+    text-align: center;
+}
+
+.producto-imagen img {
+    width: 100%;
+    max-height: 90mm;
+    object-fit: contain;
+}
+
+/* ===================== PRODUCTOS LABORALES ===================== */
+.productos-laborales {
+    width: 100%;
+    padding: 0 15mm;
+    background-color: white;
+}
+
+.producto-laboral-fila {
+    display: flex;
+    gap: 10mm;
+    margin-bottom: 10mm;
+    padding-left: 8mm;
+    position: relative;
+
+    page-break-inside: auto;
+    break-inside: auto;
+}
+
+.producto-laboral-fila::before {
+    content: "";
+    position: absolute;
+    left: 3mm;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #b38b82;
+}
+
+.producto-laboral-fila::after {
+    content: "";
+    position: absolute;
+    left: 2mm;
+    top: 8mm;
+    width: 8px;
+    height: 8px;
+    background-color: #b38b82;
+    border-radius: 50%;
+}
+
+
+
+
+/* ===================== CONFIGURACIÓN PDF ===================== */
+@page {
+    size: A4;
+    margin: 0;
+}
