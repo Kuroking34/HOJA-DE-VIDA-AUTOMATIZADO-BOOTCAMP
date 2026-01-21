@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- CLAVE PARA QUE EL RESPONSIVE FUNCIONE EN CEL -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Hoja de Vida{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/cv_fix.css' %}">
+</head>
+<body>
+
+<!-- BARRA ADMIN -->
+<div class="admin-bar">
+    <a href="/admin/" class="admin-btn">⚙ Administrar CV</a>
+
+    {% if perfil and permitir_impresion %}
+        <!-- Imprimir SOLO el CV -->
+        <button onclick="window.print()" class="print-btn">
+            🖨 Imprimir hoja de vida
+        </button>
+    {% endif %}
+</div>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
