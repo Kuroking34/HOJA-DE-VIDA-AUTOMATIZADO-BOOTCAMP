@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2 style="margin-bottom: 25px;"><i class="fas fa-graduation-cap"></i> Educación y Formación</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+
+    {% for curso in perfil.cursosrealizados_set.all %}
+        {% if curso.activarparaqueseveaenfront %}
+
+        <div class="card" style="display: flex; flex-direction: column;">
+            
+            <h3 style="margin-top: 0; font-size: 1.2rem; margin-bottom: 10px;">
+                {{ curso.nombrecurso }}
+            </h3>
+
+            <div>
+                <span class="tag-category">
+                    <i class="fas fa-university"></i> {{ curso.entidadpatrocinadora }}
+                </span>
+            </div>
+
+            <p style="line-height: 1.5; flex-grow: 1; font-size: 0.95rem; margin-bottom: 15px;">
+                {{ curso.descripcioncurso }}
+            </p>
+            
+            <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <span style="font-size: 0.85rem; font-weight: 600; opacity: 0.8;">
+                    <i class="far fa-clock"></i> {{ curso.totalhoras }} Horas | {{ curso.fechafin|date:"M Y" }}
+                </span>
+
+                {% if curso.rutacertificado %}
+                    <a href="{{ curso.rutacertificado.url }}" target="_blank" class="btn-card-action">
+                        <i class="fas fa-eye"></i> Ver Certificado
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endif %}
+    {% empty %}
+        <div class="card">
+            <p>No hay cursos registrados.</p>
+        </div>
+    {% endfor %}
+
+    </div>
+{% endblock %}

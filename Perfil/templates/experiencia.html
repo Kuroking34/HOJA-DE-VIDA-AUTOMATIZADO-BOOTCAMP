@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2 style="margin-bottom: 25px;"><i class="fas fa-briefcase"></i> Experiencia Laboral</h2>
+    
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+    {% for exp in perfil.experiencialaboral_set.all %}
+        {% if exp.activarparaqueseveaenfront %}
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 10px;">
+                
+                <div style="flex: 1; min-width: 250px;">
+                    <h3 style="margin-top: 0; margin-bottom: 5px;">{{ exp.cargodesempenado }}</h3>
+                    
+                    <span class="tag-category">
+                        {{ exp.fechainiciogestion|date:"M Y" }} - 
+                        {% if exp.fechafingestion %}
+                            {{ exp.fechafingestion|date:"M Y" }}
+                        {% else %}
+                            Actualidad
+                        {% endif %}
+                    </span>
+                    
+                    <h4 style="margin: 5px 0 15px 0; font-weight: 500; opacity: 0.9; font-size: 1rem;">
+                        <i class="far fa-building"></i> {{ exp.nombrempresa }} | <i class="fas fa-map-marker-alt"></i> {{ exp.lugarempresa }}
+                    </h4>
+
+                    <p style="line-height: 1.6;">{{ exp.descripcionfunciones }}</p>
+                </div>
+
+                {% if exp.rutacertificado %}
+                <div>
+                    <a href="{{ exp.rutacertificado.url }}" target="_blank" class="btn-card-action">
+                        <i class="fas fa-file-contract"></i> Ver Contrato/Certificado
+                    </a>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+        {% endif %}
+    {% empty %}
+        <div class="card"><p>No hay experiencia registrada aún.</p></div>
+    {% endfor %}
+    </div>
+{% endblock %}
