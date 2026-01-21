@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hoja de Vida - PDF</title>
+
+<style>
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    margin: 25px;
+    color: #000;
+}
+
+/* Títulos */
+h1 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 14px;
+    margin-top: 20px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #000;
+}
+
+/* ===== TARJETAS (RECUADROS) ===== */
+.card {
+    border: 1px solid #000;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+/* Texto */
+p {
+    margin: 3px 0;
+}
+
+strong {
+    font-weight: bold;
+}
+
+/* ===== IMÁGENES ===== */
+.card img {
+    display: block;
+    width: 100%;          /* SE AJUSTA AL RECUADRO */
+    max-width: 240px;     /* límite seguro */
+    height: auto;
+    margin-top: 6px;
+    border: 1px solid #000;
+}
+
+/* ===== DATOS PERSONALES ===== */
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.tabla-datos td {
+    border: 1px solid #000;
+    padding: 5px;
+    vertical-align: top;
+    font-size: 11px;
+}
+
+.tabla-datos .label {
+    width: 35%;
+    font-weight: bold;
+    background: #f0f0f0;
+}
+
+/* Evitar cortes */
+.card {
+    page-break-inside: avoid;
+}
+</style>
+
+
+
+</head>
+
+<body>
+
+<!-- ================= DATOS PERSONALES ================= -->
+
+<h1>{{ persona.nombres }} {{ persona.apellidos }}</h1>
+
+{% if persona.foto %}
+<div class="card">
+    <img src="{{ persona.foto.url }}">
+</div>
+{% endif %}
+
+<table class="tabla-datos">
+    <tr>
+        <td class="label">Perfil</td>
+        <td>{{ persona.descripcionperfil }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Cédula</td>
+        <td>{{ persona.numerocedula }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Nacionalidad</td>
+        <td>{{ persona.nacionalidad }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Lugar de nacimiento</td>
+        <td>{{ persona.lugarnacimiento }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Fecha de nacimiento</td>
+        <td>{{ persona.fechanacimiento|date:"d/m/Y" }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Sexo</td>
+        <td>{{ persona.get_sexo_display }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Estado civil</td>
+        <td>{{ persona.estadocivil }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Licencia de conducir</td>
+        <td>{{ persona.licenciaconducir }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Teléfono convencional</td>
+        <td>{{ persona.telefonoconvencional|default:"No registrado" }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Teléfono fijo</td>
+        <td>{{ persona.telefonofijo|default:"No registrado" }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Dirección domiciliaria</td>
+        <td>{{ persona.direcciondomiciliaria }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Dirección de trabajo</td>
+        <td>{{ persona.direcciontrabajo|default:"No registrada" }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Sitio web</td>
+        <td>{{ persona.sitioweb|default:"No disponible" }}</td>
+    </tr>
+</table>
+
+
+<!-- ================= EXPERIENCIA LABORAL ================= -->
+<h2>Experiencia Laboral</h2>
+{% for e in experiencias %}
+<div class="card">
+    <p><strong>Cargo:</strong> {{ e.cargodesempenado }}</p>
+    <p><strong>Empresa:</strong> {{ e.nombreempresa }}</p>
+    <p><strong>Lugar:</strong> {{ e.lugarempresa }}</p>
+    <p><strong>Email empresa:</strong> {{ e.emailempresa }}</p>
+    <p><strong>Sitio web empresa:</strong> {{ e.sitiowebempresa }}</p>
+
+    <p><strong>Contacto:</strong> {{ e.nombrecontactoempresarial }}</p>
+    <p><strong>Teléfono contacto:</strong> {{ e.telefonocontactoempresarial }}</p>
+
+    <p>
+        <strong>Desde:</strong> {{ e.fechainiciogestion|date:"d/m/Y"|default:"No especificado" }} |
+        <strong>Hasta:</strong> {{ e.fechafingestion|date:"d/m/Y"|default:"Actualidad" }}
+    </p>
+
+    <p><strong>Funciones:</strong> {{ e.descripcionfunciones }}</p>
+</div>
+{% empty %}
+<div class="mensaje-vacio">
+    No hay experiencia registrada
+</div>
+{% endfor %}
+
+<!-- ================= RECONOCIMIENTOS ================= -->
+<h2>Reconocimientos</h2>
+{% for r in reconocimientos %}
+<div class="card">
+    <p><strong>Tipo:</strong> {{ r.tiporeconocimiento }}</p>
+    <p><strong>Fecha:</strong> {{ r.fechareconocimiento|date:"d/m/Y" }}</p>
+    <p><strong>Entidad patrocinadora:</strong> {{ r.entidadpatrocinadora }}</p>
+
+    <p><strong>Contacto:</strong> {{ r.nombrecontactoauspicia }}</p>
+    <p><strong>Teléfono:</strong> {{ r.telefonocontactoauspicia }}</p>
+
+    <p><strong>Descripción:</strong> {{ r.descripcionreconocimiento }}</p>
+
+    {% if r.imagen %}
+        <img src="{{ r.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<div class="mensaje-vacio">
+    No hay reconocimientos registrados
+</div>
+{% endfor %}
+
+
+<!-- ================= CURSOS ================= -->
+<h2>Cursos Realizados</h2>
+{% for c in cursos %}
+<div class="card">
+    <p><strong>Curso:</strong> {{ c.nombrecurso }}</p>
+    <p><strong>Inicio:</strong> {{ c.fechainicio|date:"d/m/Y" }}</p>
+    <p><strong>Fin:</strong> {{ c.fechafin|date:"d/m/Y" }}</p>
+    <p><strong>Total horas:</strong> {{ c.totalhoras }}</p>
+
+    <p><strong>Entidad patrocinadora:</strong> {{ c.entidadpatrocinadora }}</p>
+    <p><strong>Contacto:</strong> {{ c.nombrecontactoauspicia }}</p>
+    <p><strong>Teléfono contacto:</strong> {{ c.telefonocontactoauspicia }}</p>
+    <p><strong>Email empresa:</strong> {{ c.emailempresa }}</p>
+
+    <p><strong>Descripción:</strong> {{ c.descripcioncurso }}</p>
+
+    {% if c.imagen %}
+        <img src="{{ c.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<div class="mensaje-vacio">
+    No hay cursos registrados
+</div>
+{% endfor %}
+
+<!-- ================= PRODUCTOS ACADÉMICOS ================= -->
+<h2>Productos Académicos</h2>
+{% for p in productos_academicos %}
+<div class="card">
+    <p><strong>Nombre:</strong> {{ p.nombreproducto }}</p>
+    <p><strong>Clasificador:</strong> {{ p.clasificador }}</p>
+    <p><strong>Descripción:</strong> {{ p.descripcion }}</p>
+
+    {% if p.imagen %}
+        <img src="{{ p.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<div class="mensaje-vacio">
+    No hay productos académicos
+</div>
+{% endfor %}
+
+<!-- ================= PRODUCTOS LABORALES ================= -->
+<h2>Productos Laborales</h2>
+{% for p in productos_laborales %}
+<div class="card">
+    <p><strong>Producto:</strong> {{ p.nombreproducto }}</p>
+    <p><strong>Fecha:</strong> {{ p.fechaproducto|date:"d/m/Y" }}</p>
+    <p><strong>Descripción:</strong> {{ p.descripcion }}</p>
+
+    {% if p.imagen %}
+        <img src="{{ p.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<div class="mensaje-vacio">
+    No hay productos laborales
+</div>
+{% endfor %}
+
+<!-- ================= VENTA GARAGE ================= -->
+<h2>Venta Garage</h2>
+{% for v in ventas %}
+<div class="card">
+    <p><strong>Producto:</strong> {{ v.nombreproducto }}</p>
+    <p><strong>Estado:</strong> {{ v.estadoproducto }}</p>
+    <p><strong>Valor:</strong> ${{ v.valordebien }}</p>
+    <p><strong>Descripción:</strong> {{ v.descripcion }}</p>
+
+    {% if v.imagen %}
+        <img src="{{ v.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<div class="mensaje-vacio">
+    No hay productos en venta
+</div>
+{% endfor %}
+
+</body>
+</html>
+

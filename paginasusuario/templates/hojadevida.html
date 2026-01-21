@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hoja de Vida</title>
+
+<style>
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+
+    background-image: 
+        linear-gradient(
+            rgba(30, 41, 59, 0.85),
+            rgba(30, 41, 59, 0.85)
+        ),
+        url("https://res.cloudinary.com/dfglycyoq/image/upload/v1768276625/gato_derecho_cdqtzb.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+
+/* CONTENEDOR */
+.container {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+
+    /* sombra elegante */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.container > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url("https://res.cloudinary.com/dfglycyoq/image/upload/v1768276638/gato_izquierdo_fs93vq.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+
+
+
+
+
+/* HEADER */
+.header {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 25px;
+}
+
+.header img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 4px solid #2563eb;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+
+.header h1 {
+    margin: 0;
+    color: #0d6efd;
+    font-size: 26px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #374151;
+}
+
+
+/* BOTONES */
+.section-buttons {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.section-buttons button {
+    margin: 6px;
+    padding: 10px 18px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.section-buttons button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+
+/* SECCIONES */
+.section {
+    display: none;
+    margin-top: 25px;
+}
+
+.section h2 {
+    color: #0d6efd;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+}
+
+
+
+
+p {
+    margin: 4px 0;
+}
+
+strong {
+    color: #333;
+}
+
+
+
+
+
+
+h2 {
+    color: #1e3a8a;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 6px;
+    margin-top: 30px;
+}
+
+/* ================= DATOS PERSONALES ================= */
+
+.header div p {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.header div p strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Título nombre */
+.header h1 {
+    color: #1e40af;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    border-left: 6px solid #2563eb;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    margin-bottom: 30px;
+}
+
+
+
+.card p {
+    background: #f9fafb;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 6px;
+}
+
+
+.card strong {
+    color: #334155;
+}
+
+.card img {
+    width: 100%;
+    max-width: 420px;
+    display: block;
+    margin: 15px auto 0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+
+/* ================= RECUADROS DE INFORMACIÓN ================= */
+
+.header div {
+    background: #eaf0ff;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #c7d2fe;
+}
+
+
+.header div p {
+    background: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 6px;
+}
+
+/* ================= MENSAJES SIN DATOS ================= */
+.mensaje-vacio {
+    text-align: center;
+    margin: 25px auto;
+    padding: 14px 20px;
+
+    color: #1e293b;                 /* texto oscuro legible */
+    font-weight: 600;
+    font-size: 15px;
+
+    background: rgba(255, 255, 255, 0.85); /* fondo claro sin afectar al gato */
+    border-radius: 12px;
+
+    border: 1px dashed #94a3b8;
+    max-width: 500px;
+
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+
+
+<div class="container">
+
+<!-- ================= DATOS PERSONALES ================= -->
+<div class="header">
+    {% if persona.foto %}
+        <img src="{{ persona.foto.url }}">
+    {% endif %}
+
+    <div>
+        <h1>{{ persona.nombres }} {{ persona.apellidos }}</h1>
+        <p><strong>Perfil:</strong> {{ persona.descripcionperfil }}</p>
+        <p><strong>Cédula:</strong> {{ persona.numerocedula }}</p>
+        <p><strong>Nacionalidad:</strong> {{ persona.nacionalidad }}</p>
+        <p><strong>Lugar de nacimiento:</strong> {{ persona.lugarnacimiento }}</p>
+        <p><strong>Fecha de nacimiento:</strong> {{ persona.fechanacimiento|date:"d/m/Y" }}</p>
+        <p><strong>Sexo:</strong> {{ persona.get_sexo_display }}</p>
+        <p><strong>Estado civil:</strong> {{ persona.estadocivil }}</p>
+        <p><strong>Licencia de conducir:</strong> {{ persona.licenciaconducir }}</p>
+
+        <p><strong>Teléfono convencional:</strong> {{ persona.telefonoconvencional|default:"No registrado" }}</p>
+        <p><strong>Teléfono fijo:</strong> {{ persona.telefonofijo|default:"No registrado" }}</p>
+
+        <p><strong>Dirección domiciliaria:</strong> {{ persona.direcciondomiciliaria }}</p>
+        <p><strong>Dirección de trabajo:</strong> {{ persona.direcciontrabajo|default:"No registrada" }}</p>
+
+        <p><strong>Sitio web:</strong> {{ persona.sitioweb|default:"No disponible" }}</p>
+    </div>
+</div>
+
+<!-- ================= BOTONES ================= -->
+<div class="section-buttons">
+    <button onclick="mostrar('exp')">Experiencia</button>
+    <button onclick="mostrar('rec')">Reconocimientos</button>
+    <button onclick="mostrar('cur')">Cursos</button>
+    <button onclick="mostrar('pa')">Productos Académicos</button>
+    <button onclick="mostrar('pl')">Productos Laborales</button>
+    <button onclick="mostrar('vg')">Venta Garage</button>
+</div>
+
+<!-- ================= EXPERIENCIA LABORAL ================= -->
+<div id="exp" class="section">
+<h2>Experiencia Laboral</h2>
+{% for e in experiencias %}
+<div class="card">
+    <p><strong>Cargo:</strong> {{ e.cargodesempenado }}</p>
+    <p><strong>Empresa:</strong> {{ e.nombreempresa }}</p>
+    <p><strong>Lugar:</strong> {{ e.lugarempresa }}</p>
+    <p><strong>Email empresa:</strong> {{ e.emailempresa }}</p>
+    <p><strong>Sitio web empresa:</strong> {{ e.sitiowebempresa }}</p>
+
+    <p><strong>Contacto:</strong> {{ e.nombrecontactoempresarial }}</p>
+    <p><strong>Teléfono contacto:</strong> {{ e.telefonocontactoempresarial }}</p>
+
+    <p>
+        <strong>Desde:</strong> {{ e.fechainiciogestion|date:"d/m/Y"|default:"No especificado" }} |
+        <strong>Hasta:</strong> {{ e.fechafingestion|date:"d/m/Y"|default:"Actualidad" }}
+    </p>
+
+    <p><strong>Funciones:</strong> {{ e.descripcionfunciones }}</p>
+</div>
+{% empty %}
+<p class="mensaje-vacio">No hay experiencia registrada</p>
+{% endfor %}
+</div>
+
+<!-- ================= RECONOCIMIENTOS ================= -->
+<div id="rec" class="section">
+<h2>Reconocimientos</h2>
+{% for r in reconocimientos %}
+<div class="card">
+    <p><strong>Tipo:</strong> {{ r.tiporeconocimiento }}</p>
+    <p><strong>Fecha:</strong> {{ r.fechareconocimiento|date:"d/m/Y" }}</p>
+    <p><strong>Entidad patrocinadora:</strong> {{ r.entidadpatrocinadora }}</p>
+
+    <p><strong>Contacto:</strong> {{ r.nombrecontactoauspicia }}</p>
+    <p><strong>Teléfono:</strong> {{ r.telefonocontactoauspicia }}</p>
+
+    <p><strong>Descripción:</strong> {{ r.descripcionreconocimiento }}</p>
+
+    {% if r.imagen %}
+        <img src="{{ r.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<p class="mensaje-vacio">No hay reconocimientos</p>
+{% endfor %}
+</div>
+
+<!-- ================= CURSOS ================= -->
+<div id="cur" class="section">
+<h2>Cursos Realizados</h2>
+{% for c in cursos %}
+<div class="card">
+    <p><strong>Curso:</strong> {{ c.nombrecurso }}</p>
+    <p><strong>Inicio:</strong> {{ c.fechainicio|date:"d/m/Y" }}</p>
+    <p><strong>Fin:</strong> {{ c.fechafin|date:"d/m/Y" }}</p>
+    <p><strong>Total horas:</strong> {{ c.totalhoras }}</p>
+
+    <p><strong>Entidad patrocinadora:</strong> {{ c.entidadpatrocinadora }}</p>
+    <p><strong>Contacto:</strong> {{ c.nombrecontactoauspicia }}</p>
+    <p><strong>Teléfono contacto:</strong> {{ c.telefonocontactoauspicia }}</p>
+    <p><strong>Email empresa:</strong> {{ c.emailempresa }}</p>
+
+    <p><strong>Descripción:</strong> {{ c.descripcioncurso }}</p>
+
+    {% if c.imagen %}
+        <img src="{{ c.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<p class="mensaje-vacio">No hay cursos registrados</p>
+{% endfor %}
+</div>
+
+<!-- ================= PRODUCTOS ACADÉMICOS ================= -->
+<div id="pa" class="section">
+<h2>Productos Académicos</h2>
+{% for p in productos_academicos %}
+<div class="card">
+    <p><strong>Nombre:</strong> {{ p.nombreproducto }}</p>
+    <p><strong>Clasificador:</strong> {{ p.clasificador }}</p>
+    <p><strong>Descripción:</strong> {{ p.descripcion }}</p>
+
+    {% if p.imagen %}
+        <img src="{{ p.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<p class="mensaje-vacio">No hay productos académicos</p>
+{% endfor %}
+</div>
+
+<!-- ================= PRODUCTOS LABORALES ================= -->
+<div id="pl" class="section">
+<h2>Productos Laborales</h2>
+{% for p in productos_laborales %}
+<div class="card">
+    <p><strong>Producto:</strong> {{ p.nombreproducto }}</p>
+    <p><strong>Fecha:</strong> {{ p.fechaproducto|date:"d/m/Y" }}</p>
+    <p><strong>Descripción:</strong> {{ p.descripcion }}</p>
+
+    {% if p.imagen %}
+        <img src="{{ p.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<p class="mensaje-vacio">No hay productos laborales</p>
+{% endfor %}
+</div>
+
+<!-- ================= VENTA GARAGE ================= -->
+<div id="vg" class="section">
+<h2>Venta Garage</h2>
+{% for v in ventas %}
+<div class="card">
+    <p><strong>Producto:</strong> {{ v.nombreproducto }}</p>
+    <p><strong>Estado:</strong> {{ v.estadoproducto }}</p>
+    <p><strong>Valor:</strong> ${{ v.valordebien }}</p>
+    <p><strong>Descripción:</strong> {{ v.descripcion }}</p>
+
+    {% if v.imagen %}
+        <img src="{{ v.imagen.url }}">
+    {% endif %}
+</div>
+{% empty %}
+<p class="mensaje-vacio">No hay productos en venta</p>
+{% endfor %}
+</div>
+<!-- ================= DESCARGAR PDF ================= -->
+<div style="text-align:center; margin-top:20px;">
+    <a href="{% url 'descargar_pdf' %}"
+       style="
+           background:#198754;
+           color:white;
+           padding:10px 20px;
+           border-radius:6px;
+           text-decoration:none;
+           font-weight:bold;
+       ">
+        📄 Descargar Hoja de Vida en PDF
+    </a>
+</div>
+
+</div>
+
+<script>
+function mostrar(id) {
+    document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+</script>
+
+</body>
+</html>
