@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 
@@ -74,13 +75,13 @@
             <!-- Izquierda: Foto y Nombre -->
             <div class="lg:col-span-8 flex flex-col md:flex-row items-center md:items-center gap-8">
                 <!-- Contenedor de Imagen -->
-                <div
-                    class="w-32 h-32 md:w-44 md:h-44 bg-slate-100 rounded-2xl shrink-0 overflow-hidden border border-slate-100 shadow-sm">
-                    <!--  -->
-                    <div class="w-full h-full flex items-center justify-center bg-slate-50">
-                        <i data-lucide="user" class="w-16 h-16 text-slate-200"></i>
-                    </div>
+                <div <div
+                    class="w-64 h-64 md:w-44 md:h-44 bg-slate-100 rounded-2xl shrink-0 overflow-hidden border border-slate-100 shadow-sm">
+
+                    <img src="{% static 'images/foto-perfil.png' %}" alt="Carlos Sebastian Mendoza Avellan"
+                        class="w-full h-full object-cover" />
                 </div>
+
 
                 <!-- Nombre y Rol -->
                 <div class="text-center md:text-left">
@@ -98,7 +99,7 @@
                     <p class="flex items-center lg:justify-end gap-2"><i data-lucide="mail"
                             class="w-4 h-4 text-slate-400"></i> sedas778@gmail.com</p>
                     <p class="flex items-center lg:justify-end gap-2"><i data-lucide="phone"
-                            class="w-4 h-4 text-slate-400"></i> +593  0978988445</p>
+                            class="w-4 h-4 text-slate-400"></i> +593 0978988445</p>
                     <p class="flex items-center lg:justify-end gap-2 text-slate-900 font-bold"><i data-lucide="map-pin"
                             class="w-4 h-4 text-slate-400"></i> Manta, Ecuador</p>
                 </div>
@@ -208,9 +209,9 @@
                                 <span
                                     class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">REST
                                     API</span>
-                                 <span
+                                <span
                                     class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Typerscript
-                                    </span>
+                                </span>
                             </div>
                         </div>
 
