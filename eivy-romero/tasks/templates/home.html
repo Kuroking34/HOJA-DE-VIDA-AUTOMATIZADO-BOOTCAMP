@@ -1,0 +1,1157 @@
+                        <!DOCTYPE html>
+                        <html lang="es">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                            <title>CV - Eivy Romero</title>
+                            <style>
+                                * {
+                                    margin: 0;
+                                    padding: 0;
+                                    box-sizing: border-box;
+                                }
+
+                                :root {
+                                    --pastel-blue: #B4D4FF;
+                                    --pastel-pink: #FFB4D4;
+                                    --pastel-purple: #D4B4FF;
+                                    --pastel-green: #B4FFD4;
+                                    --pastel-yellow: #FFF4B4;
+                                    --pastel-peach: #FFD4B4;
+                                    --text-dark: #4A4A4A;
+                                    --text-light: #6B6B6B;
+                                }
+
+                                body {
+                                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                                    background: linear-gradient(135deg, var(--pastel-blue) 0%, var(--pastel-purple) 100%);
+                                    min-height: 100vh;
+                                    padding: 20px;
+                                }
+
+                                .container {
+                                    max-width: 1200px;
+                                    margin: 0 auto;
+                                }
+
+                                .header {
+                                    background: white;
+                                    border-radius: 20px;
+                                    padding: 40px;
+                                    margin-bottom: 30px;
+                                    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                                    text-align: center;
+                                }
+
+                                .header h1 {
+                                    color: var(--text-dark);
+                                    font-size: 2.5em;
+                                    margin-bottom: 10px;
+                                }
+
+                                .header .subtitle {
+                                    color: var(--text-light);
+                                    font-size: 1.2em;
+                                    margin-bottom: 20px;
+                                }
+
+                                .contact-info {
+                                    display: flex;
+                                    justify-content: center;
+                                    gap: 30px;
+                                    flex-wrap: wrap;
+                                    margin-top: 20px;
+                                }
+
+                                .contact-item {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+                                    color: var(--text-dark);
+                                    background: var(--pastel-yellow);
+                                    padding: 8px 16px;
+                                    border-radius: 20px;
+                                }
+
+                                .nav-buttons {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    margin-bottom: 20px;
+                                    gap: 10px;
+                                    flex-wrap: wrap;
+                                }
+
+                                .back-button, .pdf-button {
+                                    background: white;
+                                    color: var(--text-dark);
+                                    padding: 12px 24px;
+                                    border-radius: 50px;
+                                    text-decoration: none;
+                                    font-weight: bold;
+                                    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                                    transition: all 0.3s;
+                                    border: none;
+                                    cursor: pointer;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+                                }
+
+                                .back-button:hover, .pdf-button:hover {
+                                    transform: translateY(-3px);
+                                    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+                                }
+
+                                .pdf-button {
+                                    background: var(--pastel-pink);
+                                }
+
+                                .sections-menu {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                                    gap: 20px;
+                                    margin-bottom: 30px;
+                                }
+
+                                .section-card {
+                                    background: white;
+                                    padding: 30px;
+                                    border-radius: 20px;
+                                    text-align: center;
+                                    cursor: pointer;
+                                    transition: all 0.3s;
+                                    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                                    border: 3px solid transparent;
+                                }
+
+                                .section-card:hover {
+                                    transform: translateY(-10px);
+                                    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+                                }
+
+                                .section-card.perfil { border-color: var(--pastel-blue); }
+                                .section-card.habilidades { border-color: var(--pastel-purple); }
+                                .section-card.experiencia { border-color: var(--pastel-green); }
+                                .section-card.educacion { border-color: var(--pastel-yellow); }
+                                .section-card.proyectos { border-color: var(--pastel-peach); }
+                                .section-card.certificaciones { border-color: var(--pastel-pink); }
+
+                                .section-icon {
+                                    font-size: 3em;
+                                    margin-bottom: 15px;
+                                }
+
+                                .section-title {
+                                    font-size: 1.4em;
+                                    color: var(--text-dark);
+                                    font-weight: bold;
+                                }
+
+                                .section-view {
+                                    display: none;
+                                    background: white;
+                                    border-radius: 20px;
+                                    padding: 50px;
+                                    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                                    animation: fadeIn 0.5s;
+                                }
+
+                                .section-view.active {
+                                    display: block;
+                                }
+
+                                @keyframes fadeIn {
+                                    from { opacity: 0; transform: translateY(20px); }
+                                    to { opacity: 1; transform: translateY(0); }
+                                }
+
+                                .section-header {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: center;
+                                    margin-bottom: 30px;
+                                    padding-bottom: 20px;
+                                    border-bottom: 3px solid var(--pastel-purple);
+                                }
+
+                                .section-header h2 {
+                                    font-size: 2em;
+                                    color: var(--text-dark);
+                                }
+
+                                .close-section {
+                                    background: var(--pastel-pink);
+                                    color: var(--text-dark);
+                                    padding: 10px 20px;
+                                    border-radius: 50px;
+                                    border: none;
+                                    cursor: pointer;
+                                    font-weight: bold;
+                                    transition: all 0.3s;
+                                }
+
+                                .close-section:hover {
+                                    transform: scale(1.05);
+                                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                                }
+
+                                .profile-content {
+                                    background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-purple));
+                                    padding: 30px;
+                                    border-radius: 15px;
+                                    color: var(--text-dark);
+                                    line-height: 1.8;
+                                    font-size: 1.1em;
+                                }
+
+                                .skills-grid {
+                                    display: grid;
+                                    gap: 20px;
+                                }
+
+                                .skill-item {
+                                    background: linear-gradient(135deg, var(--pastel-purple), var(--pastel-pink));
+                                    padding: 20px;
+                                    border-radius: 15px;
+                                }
+
+                                .skill-name {
+                                    font-weight: bold;
+                                    color: var(--text-dark);
+                                    margin-bottom: 10px;
+                                    display: flex;
+                                    justify-content: space-between;
+                                    font-size: 1.1em;
+                                }
+
+                                .skill-bar {
+                                    height: 12px;
+                                    background: white;
+                                    border-radius: 10px;
+                                    overflow: hidden;
+                                }
+
+                                .skill-progress {
+                                    height: 100%;
+                                    background: var(--text-dark);
+                                    border-radius: 10px;
+                                    transition: width 1s ease;
+                                }
+
+                                .experience-list {
+                                    display: grid;
+                                    gap: 25px;
+                                }
+
+                                .experience-card {
+                                    background: linear-gradient(135deg, var(--pastel-green), var(--pastel-yellow));
+                                    padding: 30px;
+                                    border-radius: 15px;
+                                }
+
+                                .experience-title {
+                                    font-size: 1.5em;
+                                    color: var(--text-dark);
+                                    margin-bottom: 15px;
+                                    font-weight: bold;
+                                }
+
+                                .experience-date {
+                                    background: white;
+                                    color: var(--text-dark);
+                                    padding: 8px 16px;
+                                    border-radius: 20px;
+                                    display: inline-block;
+                                    margin-bottom: 15px;
+                                    font-weight: bold;
+                                    cursor: pointer;
+                                    transition: all 0.3s;
+                                }
+
+                                .experience-date:hover {
+                                    transform: scale(1.05);
+                                    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+                                }
+
+                                .experience-description {
+                                    color: var(--text-dark);
+                                    line-height: 1.8;
+                                    margin-bottom: 15px;
+                                }
+
+                                .experience-tags {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    gap: 10px;
+                                    margin-top: 15px;
+                                }
+
+                                .tag {
+                                    background: white;
+                                    color: var(--text-dark);
+                                    padding: 6px 14px;
+                                    border-radius: 15px;
+                                    font-size: 0.9em;
+                                }
+
+                                .education-card {
+                                    background: linear-gradient(135deg, var(--pastel-yellow), var(--pastel-peach));
+                                    padding: 40px;
+                                    border-radius: 15px;
+                                    text-align: center;
+                                }
+
+                                .education-card h3 {
+                                    font-size: 1.8em;
+                                    color: var(--text-dark);
+                                    margin-bottom: 15px;
+                                }
+
+                                .education-card p {
+                                    color: var(--text-dark);
+                                    font-size: 1.1em;
+                                    margin-bottom: 10px;
+                                }
+
+                                .projects-grid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                                    gap: 25px;
+                                }
+
+                                .project-card {
+                                    background: linear-gradient(135deg, var(--pastel-peach), var(--pastel-pink));
+                                    border-radius: 15px;
+                                    overflow: hidden;
+                                    transition: all 0.3s;
+                                }
+
+                                .project-card:hover {
+                                    transform: translateY(-10px);
+                                    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+                                }
+
+                                .project-image {
+                                    height: 150px;
+                                    background: var(--text-dark);
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 3em;
+                                }
+
+                                .project-content {
+                                    padding: 25px;
+                                }
+
+                                .project-title {
+                                    font-size: 1.3em;
+                                    color: var(--text-dark);
+                                    margin-bottom: 10px;
+                                    font-weight: bold;
+                                }
+
+                                .project-description {
+                                    color: var(--text-dark);
+                                    line-height: 1.6;
+                                    margin-bottom: 15px;
+                                }
+
+                                .certifications-grid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                                    gap: 20px;
+                                }
+
+                                .cert-card {
+                                    background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+                                    padding: 30px;
+                                    border-radius: 15px;
+                                    text-align: center;
+                                    transition: all 0.3s;
+                                }
+
+                                .cert-card:hover {
+                                    transform: scale(1.05);
+                                }
+
+                                .cert-badge {
+                                    font-size: 3em;
+                                    margin-bottom: 15px;
+                                }
+
+                                .cert-title {
+                                    font-size: 1.2em;
+                                    color: var(--text-dark);
+                                    font-weight: bold;
+                                    margin-bottom: 5px;
+                                }
+
+                                .cert-year {
+                                    color: var(--text-dark);
+                                    opacity: 0.8;
+                                }
+
+                                .modal {
+                                    display: none;
+                                    position: fixed;
+                                    top: 0;
+                                    left: 0;
+                                    width: 100%;
+                                    height: 100%;
+                                    background: rgba(0,0,0,0.5);
+                                    z-index: 1000;
+                                    align-items: center;
+                                    justify-content: center;
+                                }
+
+                                .modal.active {
+                                    display: flex;
+                                }
+
+                                .modal-content {
+                                    background: white;
+                                    padding: 40px;
+                                    border-radius: 20px;
+                                    max-width: 500px;
+                                    width: 90%;
+                                    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                                }
+
+                                .modal-header {
+                                    font-size: 1.5em;
+                                    color: var(--text-dark);
+                                    margin-bottom: 20px;
+                                    font-weight: bold;
+                                }
+
+                                .form-group {
+                                    margin-bottom: 20px;
+                                }
+
+                                .form-group label {
+                                    display: block;
+                                    color: var(--text-dark);
+                                    margin-bottom: 8px;
+                                    font-weight: bold;
+                                }
+
+                                .form-group input {
+                                    width: 100%;
+                                    padding: 12px;
+                                    border: 2px solid var(--pastel-purple);
+                                    border-radius: 10px;
+                                    font-size: 1em;
+                                }
+
+                                .modal-buttons {
+                                    display: flex;
+                                    gap: 10px;
+                                    justify-content: flex-end;
+                                    margin-top: 25px;
+                                }
+
+                                .btn {
+                                    padding: 12px 24px;
+                                    border-radius: 50px;
+                                    border: none;
+                                    cursor: pointer;
+                                    font-weight: bold;
+                                    transition: all 0.3s;
+                                }
+
+                                .btn-save {
+                                    background: var(--pastel-green);
+                                    color: var(--text-dark);
+                                }
+
+                                .btn-cancel {
+                                    background: var(--pastel-pink);
+                                    color: var(--text-dark);
+                                }
+
+                                .btn:hover {
+                                    transform: scale(1.05);
+                                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                                }
+
+                                @media (max-width: 768px) {
+                                    .header h1 {
+                                        font-size: 1.8em;
+                                    }
+
+                                    .sections-menu {
+                                        grid-template-columns: 1fr;
+                                    }
+
+                                    .section-view {
+                                        padding: 30px 20px;
+                                    }
+
+                                    .projects-grid {
+                                        grid-template-columns: 1fr;
+                                    }
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="container">
+                                <div class="nav-buttons">
+                                    <button class="pdf-button" onclick="generarPDF()">📄 Generar PDF</button>
+                                </div>
+
+                                <div class="header">
+                                    <h1>Eivy René Romero Mendoza</h1>
+                                    <div class="subtitle">Técnico | Ingeniero en TI</div>
+                                    <div class="contact-info">
+                                        <div class="contact-item">📧 eivyromero.26@gmail.com</div>
+                                        <div class="contact-item">📱 0987213633</div>
+                                        <div class="contact-item">📍 Montecristi, Ecuador</div>
+                                    </div>
+                                </div>
+
+                                <div id="mainMenu" class="sections-menu">
+                                    <div class="section-card perfil" onclick="mostrarSeccion('perfil')">
+                                        <div class="section-icon">👤</div>
+                                        <div class="section-title">Perfil Profesional</div>
+                                    </div>
+                                    <div class="section-card habilidades" onclick="mostrarSeccion('habilidades')">
+                                        <div class="section-icon">💻</div>
+                                        <div class="section-title">Habilidades Técnicas</div>
+                                    </div>
+                                    <div class="section-card experiencia" onclick="mostrarSeccion('experiencia')">
+                                        <div class="section-icon">🚀</div>
+                                        <div class="section-title">Experiencia Laboral</div>
+                                    </div>
+                                    <div class="section-card educacion" onclick="mostrarSeccion('educacion')">
+                                        <div class="section-icon">🎓</div>
+                                        <div class="section-title">Educación</div>
+                                    </div>
+                                    <div class="section-card proyectos" onclick="mostrarSeccion('proyectos')">
+                                        <div class="section-icon">🎯</div>
+                                        <div class="section-title">Proyectos Destacados</div>
+                                    </div>
+                                    <div class="section-card certificaciones" onclick="mostrarSeccion('certificaciones')">
+                                        <div class="section-icon">🏅</div>
+                                        <div class="section-title">Certificaciones</div>
+                                    </div>
+                                </div>
+
+                                <div id="perfil" class="section-view">
+                                    <div class="section-header">
+                                        <h2>👤 Perfil Profesional</h2>
+                                        <button class="close-section" onclick="cerrarSeccion()">✕ Cerrar</button>
+                                    </div>
+                                    <div class="profile-content">
+                                        <p>
+                                            Estudiante de Ingeniería en Tecnologías de la Información con sólida experiencia en desarrollo web, 
+                                            soporte técnico y liderazgo de equipos. Apasionado por crear soluciones tecnológicas innovadoras 
+                                            y aprender constantemente nuevas tecnologías.
+                                        </p>
+                                        <br>
+                                        <p>
+                                            Enfocado en el desarrollo y cooperación de proyectos en equipo, con habilidades en Python y Gjango
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div id="habilidades" class="section-view">
+                                    <div class="section-header">
+                                        <h2>💻 Habilidades Técnicas</h2>
+                                        <button class="close-section" onclick="cerrarSeccion()">✕ Cerrar</button>
+                                    </div>
+                                    <div class="skills-grid">
+                                        <div class="skill-item">
+                                            <div class="skill-name"><span>Python</span><span>90%</span></div>
+                                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name"><span>Django</span><span>85%</span></div>
+                                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name"><span>HTML/CSS</span><span>95%</span></div>
+                                            <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name"><span>JavaScript</span><span>80%</span></div>
+                                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name"><span>Git/GitHub</span><span>85%</span></div>
+                                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                                        </div>
+                                        <div class="skill-item">
+                                            <div class="skill-name"><span>Soporte Técnico</span><span>95%</span></div>
+                                            <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="experiencia" class="section-view">
+                                    <div class="section-header">
+                                        <h2>🚀 Experiencia Laboral</h2>
+                                        <button class="close-section" onclick="cerrarSeccion()">✕ Cerrar</button>
+                                    </div>
+                                    <div class="experience-list">
+                                        <div class="experience-card">
+                                            <div class="experience-title">Servicio al Cliente</div>
+                                            <span class="experience-date" onclick="editarFecha(0)">Octubre 2023 - Presente</span>
+                                            <div class="experience-description">
+                                                Gestión integral de atención al cliente, brindando soporte técnico especializado y resolución 
+                                                de problemas de hardware y software.
+                                            </div>
+                                            <div class="experience-tags">
+                                                <span class="tag">Atención al Cliente</span>
+                                                <span class="tag">Soporte Técnico</span>
+                                                <span class="tag">Resolución de Problemas</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="experience-card">
+                                            <div class="experience-title">Marketing Digital y Desarrollo</div>
+                                            <span class="experience-date" onclick="editarFecha(1)">Agosto 2023 - Presente</span>
+                                            <div class="experience-description">
+                                                Desarrollo e implementación de estrategias de marketing digital efectivas. Creación de 
+                                                contenido web optimizado y participación activa en proyectos de desarrollo full-stack.
+                                            </div>
+                                            <div class="experience-tags">
+                                                <span class="tag">Marketing Digital</span>
+                                                <span class="tag">Desarrollo Web</span>
+                                                <span class="tag">SEO</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="experience-card">
+                                            <div class="experience-title">Supervisor de Operaciones - Ideal</div>
+                                            <span class="experience-date" onclick="editarFecha(2)">Enero 2024 - Marzo 2024</span>
+                                            <div class="experience-description">
+                                                Supervisión y coordinación de equipos de trabajo, optimización de procesos operativos 
+                                                y gestión de recursos técnicos.
+                                            </div>
+                                            <div class="experience-tags">
+                                                <span class="tag">Liderazgo</span>
+                                                <span class="tag">Gestión de Equipos</span>
+                                                <span class="tag">Optimización</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="educacion" class="section-view">
+                                    <div class="section-header">
+                                        <h2>🎓 Educación</h2>
+                                        <button class="close-section" onclick="cerrarSeccion()">✕ Cerrar</button>
+                                    </div>
+                                    <div class="education-card">
+                                        <h3>Universidad Laica Eloy Alfaro de Manabí</h3>
+                                        <p style="font-size: 1.3em; margin-top: 15px;">Ingeniería en Tecnologías de la Información</p>
+                                        <p style="margin-top: 20px;">📅 2022 - 2026 (En curso)</p>
+                                        <p style="margin-top: 10px;">🏆 Promedio: Regular</p>
+                                    </div>
+                                </div>
+
+                                <div id="proyectos" class="section-view">
+                                    <div class="section-header">
+                                        <h2>🎯 Proyectos Destacados</h2>
+                                        <button class="close-section" onclick="cerrarSeccion()">✕ Cerrar</button>
+                                    </div>
+                                    <div class="projects-grid">
+                                        <div class="project-card">
+                                            <div class="project-image">💼</div>
+                                            <div class="project-content">
+                                                <div class="project-title">Sistema de CV Automatizado</div>
+                                                <div class="project-description">
+                                                    Aplicación web completa para gestión de hojas de vida con Django. Incluye autenticación, 
+                                                    CRUD completo, y exportación a PDF.
+                                                </div>
+                                                <div class="experience-tags">
+                                                    <span class="tag">Django</span>
+                                                    <span class="tag">Python</span>
+                                                    <span class="tag">PostgreSQL</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="project-card">
+                                            <div class="project-image">🛒</div>
+                                            <div class="project-content">
+                                                <div class="project-title">E-Commerce Platform</div>
+                                                <div class="project-description">
+                                                    Plataforma de comercio electrónico con carrito de compras, pasarela de pagos y 
+                                                    gestión de inventario en tiempo real.
+                                                </div>
+                                                <div class="experience-tags">
+                                                    <span class="tag">React</span>
+                                                    <span class="tag">Node.js</span>
+                                                    <span class="tag">MongoDB</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="project-card">
+                                            <div class="project-image">📊</div>
+                                            <div class="project-content">
+                                                <div class="project-title">Dashboard Analytics</div>
+                                                <div class="project-description">
+                                                    Sistema de análisis de datos con visualizaciones interactivas y reportes automatizados.
+                                                </div>
+                                                <div class="experience-tags">
+                                                    <span class="tag">Python</span>
+                                                    <span class="tag">Pandas</span>
+                                                    <span class="tag">Chart.js</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="certificaciones" class="section-view">
+                                    <div class="section-header">
+                                        <h2>🏅 Certificaciones</h2>
+                                        <button class="close-section" onclick="cerrarSeccion()">✕ Cerrar</button>
+                                    </div>
+                                    <div class="certifications-grid">
+                                        <div class="cert-card">
+                                            <div class="cert-badge">🐍</div>
+                                            <div class="cert-title">Python Developer</div>
+                                            <div class="cert-year">2023</div>
+                                        </div>
+                                        <div class="cert-card">
+                                            <div class="cert-badge">🌐</div>
+                                            <div class="cert-title">Full Stack Web</div>
+                                            <div class="cert-year">2024</div>
+                                        </div>
+                                        <div class="cert-card">
+                                            <div class="cert-badge">🔒</div>
+                                            <div class="cert-title">Ciberseguridad</div>
+                                            <div class="cert-year">2024</div>
+                                        </div>
+                                        <div class="cert-card">
+                                            <div class="cert-badge">☁️</div>
+                                            <div class="cert-title">Cloud Computing</div>
+                                            <div class="cert-year">2024</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="modalFechas" class="modal">
+                                <div class="modal-content">
+                                    <div class="modal-header">Editar Fechas de Experiencia</div>
+                                    <div class="form-group">
+                                        <label>Fecha de Inicio:</label>
+                                        <input type="month" id="fechaInicio">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Fecha de Fin:</label>
+                                        <input type="month" id="fechaFin">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="trabajoActual" onchange="toggleFechaFin()">
+                                            Trabajo Actual
+                                        </label>
+                                    </div>
+                                    <div class="modal-buttons">
+                                        <button class="btn btn-cancel" onclick="cerrarModal()">Cancelar</button>
+                                        <button class="btn btn-save" onclick="guardarFechas()">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <script>
+                                let experienciaActual = 0;
+
+                                function mostrarSeccion(seccion) {
+                                    document.getElementById('mainMenu').style.display = 'none';
+                                    document.querySelectorAll('.section-view').forEach(view => {
+                                        view.classList.remove('active');
+                                    });
+                                    document.getElementById(seccion).classList.add('active');
+                                    window.scrollTo(0, 0);
+                                }
+
+                                function cerrarSeccion() {
+                                    document.querySelectorAll('.section-view').forEach(view => {
+                                        view.classList.remove('active');
+                                    });
+                                    document.getElementById('mainMenu').style.display = 'grid';
+                                    window.scrollTo(0, 0);
+                                }
+
+                                function editarFecha(index) {
+                                    experienciaActual = index;
+                                    document.getElementById('modalFechas').classList.add('active');
+                                }
+
+                                function cerrarModal() {
+                                    document.getElementById('modalFechas').classList.remove('active');
+                                    document.getElementById('trabajoActual').checked = false;
+                                    document.getElementById('fechaFin').disabled = false;
+                                }
+
+                                function toggleFechaFin() {
+                                    const checkbox = document.getElementById('trabajoActual');
+                                    const fechaFin = document.getElementById('fechaFin');
+
+                                    if (checkbox.checked) {
+                                        fechaFin.value = '';
+                                        fechaFin.disabled = true;
+                                    } else {
+                                        fechaFin.disabled = false;
+                                    }
+                                }
+
+                                function guardarFechas() {
+                                    const fechaInicio = document.getElementById('fechaInicio').value;
+                                    const fechaFin = document.getElementById('fechaFin').value;
+                                    const trabajoActual = document.getElementById('trabajoActual').checked;
+
+                                    if (!fechaInicio) {
+                                        alert('Por favor ingrese la fecha de inicio');
+                                        return;
+                                    }
+
+                                    if (!trabajoActual && !fechaFin) {
+                                        alert('Por favor ingrese la fecha de fin o marque "Trabajo Actual"');
+                                        return;
+                                    }
+
+                                    if (!trabajoActual && fechaInicio > fechaFin) {
+                                        alert('La fecha de inicio debe ser anterior a la fecha de fin');
+                                        return;
+                                    }
+
+                                    const inicio = new Date(fechaInicio + '-01');
+                                    const mesInicio = inicio.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+                                    const mesInicioCapitalizado = mesInicio.charAt(0).toUpperCase() + mesInicio.slice(1);
+
+                                    let fechaTexto = mesInicioCapitalizado;
+
+                                    if (trabajoActual) {
+                                        fechaTexto += ' - Presente';
+                                    } else {
+                                        const fin = new Date(fechaFin + '-01');
+                                        const mesFin = fin.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+                                        const mesFinCapitalizado = mesFin.charAt(0).toUpperCase() + mesFin.slice(1);
+                                        fechaTexto += ' - ' + mesFinCapitalizado;
+                                    }
+
+                                    const experienceCards = document.querySelectorAll('.experience-date');
+                                    experienceCards[experienciaActual].textContent = fechaTexto;
+
+                                    cerrarModal();
+                                }
+
+                                function generarPDF() {
+                                    const ventanaPDF = window.open('', '_blank');
+
+                                    const experienciaHTML = document.querySelector('#experiencia .experience-list').innerHTML;
+
+                                    ventanaPDF.document.write(`
+                                        <!DOCTYPE html>
+                                        <html lang="es">
+                                        <head>
+                                            <meta charset="UTF-8">
+                                            <title>CV - Eivy Romero</title>
+                                            <style>
+                                                * {
+                                                    margin: 0;
+                                                    padding: 0;
+                                                    box-sizing: border-box;
+                                                }
+
+                                                body {
+                                                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                                                    padding: 40px;
+                                                    background: white;
+                                                    color: #4A4A4A;
+                                                }
+
+                                                .header {
+                                                    text-align: center;
+                                                    padding: 30px;
+                                                    background: linear-gradient(135deg, #B4D4FF 0%, #D4B4FF 100%);
+                                                    border-radius: 15px;
+                                                    margin-bottom: 30px;
+                                                }
+
+                                                .header h1 {
+                                                    font-size: 2.5em;
+                                                    margin-bottom: 10px;
+                                                    color: #4A4A4A;
+                                                }
+
+                                                .subtitle {
+                                                    font-size: 1.2em;
+                                                    margin-bottom: 15px;
+                                                }
+
+                                                .contact-info {
+                                                    display: flex;
+                                                    justify-content: center;
+                                                    gap: 20px;
+                                                    flex-wrap: wrap;
+                                                    margin-top: 15px;
+                                                }
+
+                                                .section {
+                                                    page-break-inside: avoid;
+                                                    margin-bottom: 30px;
+                                                    padding: 25px;
+                                                    background: #f8f9ff;
+                                                    border-radius: 15px;
+                                                }
+
+                                                .section-title {
+                                                    font-size: 1.8em;
+                                                    color: #667eea;
+                                                    margin-bottom: 20px;
+                                                    padding-bottom: 10px;
+                                                    border-bottom: 3px solid #D4B4FF;
+                                                }
+
+                                                .skill-item {
+                                                    margin-bottom: 15px;
+                                                    padding: 15px;
+                                                    background: white;
+                                                    border-radius: 10px;
+                                                }
+
+                                                .skill-name {
+                                                    font-weight: bold;
+                                                    margin-bottom: 8px;
+                                                    display: flex;
+                                                    justify-content: space-between;
+                                                }
+
+                                                .experience-card {
+                                                    margin-bottom: 20px;
+                                                    padding: 20px;
+                                                    background: white;
+                                                    border-radius: 10px;
+                                                    border-left: 4px solid #B4FFD4;
+                                                }
+
+                                                .experience-title {
+                                                    font-size: 1.3em;
+                                                    font-weight: bold;
+                                                    margin-bottom: 8px;
+                                                }
+
+                                                .experience-date {
+                                                    color: #667eea;
+                                                    font-weight: bold;
+                                                    margin-bottom: 10px;
+                                                    display: inline-block;
+                                                }
+
+                                                .experience-description {
+                                                    line-height: 1.6;
+                                                    margin-bottom: 10px;
+                                                }
+
+                                                .tag {
+                                                    display: inline-block;
+                                                    background: #D4B4FF;
+                                                    padding: 5px 12px;
+                                                    border-radius: 15px;
+                                                    margin-right: 8px;
+                                                    margin-top: 5px;
+                                                    font-size: 0.9em;
+                                                }
+
+                                                .education-card {
+                                                    padding: 25px;
+                                                    background: linear-gradient(135deg, #FFF4B4 0%, #FFD4B4 100%);
+                                                    border-radius: 15px;
+                                                    text-align: center;
+                                                }
+
+                                                .project-card {
+                                                    margin-bottom: 20px;
+                                                    padding: 20px;
+                                                    background: white;
+                                                    border-radius: 10px;
+                                                    border: 2px solid #FFD4B4;
+                                                }
+
+                                                .project-title {
+                                                    font-size: 1.2em;
+                                                    font-weight: bold;
+                                                    margin-bottom: 10px;
+                                                }
+
+                                                .cert-card {
+                                                    display: inline-block;
+                                                    padding: 20px;
+                                                    background: linear-gradient(135deg, #FFB4D4, #D4B4FF);
+                                                    border-radius: 15px;
+                                                    text-align: center;
+                                                    margin: 10px;
+                                                    min-width: 150px;
+                                                }
+
+                                                .cert-badge {
+                                                    font-size: 2.5em;
+                                                    margin-bottom: 10px;
+                                                }
+
+                                                .print-button {
+                                                    position: fixed;
+                                                    top: 20px;
+                                                    right: 20px;
+                                                    background: #FFB4D4;
+                                                    color: #4A4A4A;
+                                                    padding: 12px 24px;
+                                                    border-radius: 50px;
+                                                    border: none;
+                                                    cursor: pointer;
+                                                    font-weight: bold;
+                                                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                                                    font-size: 1em;
+                                                }
+
+                                                .print-button:hover {
+                                                    transform: scale(1.05);
+                                                }
+
+                                                @media print {
+                                                    body {
+                                                        padding: 20px;
+                                                    }
+
+                                                    .print-button {
+                                                        display: none;
+                                                    }
+
+                                                    .section {
+                                                        page-break-inside: avoid;
+                                                    }
+                                                }
+                                            </style>
+                                        </head>
+                                        <body>
+                                            <button class="print-button" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+
+                                            <div class="header">
+                                                <h1>Eivy René Romero Mendoza</h1>
+                                                <div class="subtitle">Desarrollador Full Stack | Ingeniero en TI</div>
+                                                <div class="contact-info">
+                                                    <div>📧 eivyromero.26@gmail.com</div>
+                                                    <div>📱 0987213633</div>
+                                                    <div>📍 Manta, Ecuador</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="section">
+                                                <h2 class="section-title">👤 Perfil Profesional</h2>
+                                                <p style="line-height: 1.8;">
+                                                    Estudiante de Ingeniería en Tecnologías de la Información con sólida experiencia en desarrollo web, 
+                                                    soporte técnico y liderazgo de equipos. Apasionado por crear soluciones tecnológicas innovadoras 
+                                                    y aprender constantemente nuevas tecnologías.
+                                                </p>
+                                            </div>
+
+                                            <div class="section">
+                                                <h2 class="section-title">💻 Habilidades Técnicas</h2>
+                                                <div class="skill-item">
+                                                    <div class="skill-name"><span>Python</span><span>90%</span></div>
+                                                </div>
+                                                <div class="skill-item">
+                                                    <div class="skill-name"><span>Django</span><span>85%</span></div>
+                                                </div>
+                                                <div class="skill-item">
+                                                    <div class="skill-name"><span>HTML/CSS</span><span>95%</span></div>
+                                                </div>
+                                                <div class="skill-item">
+                                                    <div class="skill-name"><span>JavaScript</span><span>80%</span></div>
+                                                </div>
+                                                <div class="skill-item">
+                                                    <div class="skill-name"><span>Git/GitHub</span><span>85%</span></div>
+                                                </div>
+                                                <div class="skill-item">
+                                                    <div class="skill-name"><span>Soporte Técnico</span><span>95%</span></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="section">
+                                                <h2 class="section-title">🚀 Experiencia Laboral</h2>
+                                                ${experienciaHTML}
+                                            </div>
+
+                                            <div class="section">
+                                                <h2 class="section-title">🎓 Educación</h2>
+                                                <div class="education-card">
+                                                    <h3>Universidad Laica Eloy Alfaro de Manabí</h3>
+                                                    <p style="font-size: 1.2em; margin-top: 15px;">Ingeniería en Tecnologías de la Información</p>
+                                                    <p style="margin-top: 15px;">📅 2022 - 2026 (En curso)</p>
+                                                    <p style="margin-top: 10px;">🏆 Promedio: Excelente</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="section">
+                                                <h2 class="section-title">🎯 Proyectos Destacados</h2>
+                                                <div class="project-card">
+                                                    <div class="project-title">💼 Sistema de CV Automatizado</div>
+                                                    <div style="margin-bottom: 10px;">Aplicación web completa para gestión de hojas de vida con Django. Incluye autenticación, CRUD completo, y exportación a PDF.</div>
+                                                    <div>
+                                                        <span class="tag">Django</span>
+                                                        <span class="tag">Python</span>
+                                                        <span class="tag">PostgreSQL</span>
+                                                    </div>
+                                                </div>
+                                                <div class="project-card">
+                                                    <div class="project-title">🛒 E-Commerce Platform</div>
+                                                    <div style="margin-bottom: 10px;">Plataforma de comercio electrónico con carrito de compras, pasarela de pagos y gestión de inventario.</div>
+                                                    <div>
+                                                        <span class="tag">React</span>
+                                                        <span class="tag">Node.js</span>
+                                                        <span class="tag">MongoDB</span>
+                                                    </div>
+                                                </div>
+                                                <div class="project-card">
+                                                    <div class="project-title">📊 Dashboard Analytics</div>
+                                                    <div style="margin-bottom: 10px;">Sistema de análisis de datos con visualizaciones interactivas y reportes automatizados.</div>
+                                                    <div>
+                                                        <span class="tag">Python</span>
+                                                        <span class="tag">Pandas</span>
+                                                        <span class="tag">Chart.js</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="section">
+                                                <h2 class="section-title">🏅 Certificaciones</h2>
+                                                <div class="cert-card">
+                                                    <div class="cert-badge">🐍</div>
+                                                    <div><strong>Python Developer</strong></div>
+                                                    <div>2023</div>
+                                                </div>
+                                                <div class="cert-card">
+                                                    <div class="cert-badge">🌐</div>
+                                                    <div><strong>Full Stack Web</strong></div>
+                                                    <div>2024</div>
+                                                </div>
+                                                <div class="cert-card">
+                                                    <div class="cert-badge">🔒</div>
+                                                    <div><strong>Ciberseguridad</strong></div>
+                                                    <div>2024</div>
+                                                </div>
+                                                <div class="cert-card">
+                                                    <div class="cert-badge">☁️</div>
+                                                    <div><strong>Cloud Computing</strong></div>
+                                                    <div>2024</div>
+                                                </div>
+                                            </div>
+                                        </body>
+                                        </html>
+                                    `);
+
+                                    ventanaPDF.document.close();
+                                }
+                            </script>
+                        </body>
+                        </html>
