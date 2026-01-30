@@ -47,28 +47,41 @@
 <body class="antialiased selection:bg-slate-900 selection:text-white">
 
 
-    <!-- NAVEGACIÓN -->
-    <header class="border-b border-slate-100 sticky top-0 bg-white/90 backdrop-blur-md z-50">
-        <nav class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-slate-900 rounded flex items-center justify-center text-white text-xs font-bold">
-                    SM</div>
-                <span class="font-bold tracking-tighter text-lg">PORTFOLIO</span>
+  <!-- NAVEGACIÓN -->
+<header class="border-b border-slate-100 sticky top-0 bg-white/90 backdrop-blur-md z-50">
+    <nav class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-slate-900 rounded flex items-center justify-center text-white text-xs font-bold">
+                SM
+            </div>
+            <span class="font-bold tracking-tighter text-lg">PORTFOLIO</span>
+        </div>
+
+        <!-- Menú + botones -->
+        <div class="flex items-center gap-8">
+            <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                <a href="{% url 'home' %}" class="nav-link text-slate-900 hover:text-black transition-colors">Inicio</a>
+                <a href="{% url 'portafolio' %}" class="nav-link hover:text-black transition-colors">Portafolio</a>
+                <a href="{% url 'certificados' %}" class="nav-link hover:text-black transition-colors">Certificados</a>
             </div>
 
-           <div class="flex items-center gap-8">
-    <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
-        <a href="{% url 'home' %}" class="nav-link text-slate-900 hover:text-black transition-colors">Inicio</a>
-        <a href="{% url 'portafolio' %}" class="nav-link hover:text-black transition-colors">Portafolio</a>
-        <a href="{% url 'certificados' %}" class="nav-link hover:text-black transition-colors">
-            Certificados
-        </a>
-    </div>
-    <a href="{% url 'productos' %}"
-    class="px-4 py-2 border border-slate-200 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-slate-50 transition-colors">Productos</a>
-</div>
-        </nav>
-    </header>
+            <a href="{% url 'productos' %}"
+               class="px-4 py-2 border border-slate-200 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-slate-50 transition-colors">
+                Productos
+            </a>
+
+            {% if user.is_staff %}
+            <a href="{% url 'admin:index' %}"
+               class="px-4 py-2 border border-slate-900 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-slate-900 hover:text-white transition-colors">
+                Panel
+            </a>
+            {% endif %}
+        </div>
+
+    </nav>
+</header>
 
     <main class="max-w-5xl mx-auto px-6 py-16">
 
