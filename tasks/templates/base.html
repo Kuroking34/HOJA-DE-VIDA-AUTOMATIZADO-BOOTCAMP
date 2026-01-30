@@ -46,6 +46,7 @@
 
 <body class="antialiased selection:bg-slate-900 selection:text-white">
 
+
     <!-- NAVEGACIÓN -->
     <header class="border-b border-slate-100 sticky top-0 bg-white/90 backdrop-blur-md z-50">
         <nav class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -55,16 +56,17 @@
                 <span class="font-bold tracking-tighter text-lg">PORTFOLIO</span>
             </div>
 
-            <div class="flex items-center gap-8">
-                <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
-                    <a href="#inicio" class="nav-link text-slate-900 hover:text-black transition-colors">Inicio</a>
-                    <a href="#portafolio" class="nav-link hover:text-black transition-colors">Portafolio</a>
-                    <a href="#certificados" class="nav-link hover:text-black transition-colors">Certificados</a>
-                </div>
-                <a href="/admin"
-                    class="px-4 py-2 border border-slate-200 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-slate-50 transition-colors">Panel
-                    Admin</a>
-            </div>
+           <div class="flex items-center gap-8">
+    <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+        <a href="{% url 'home' %}" class="nav-link text-slate-900 hover:text-black transition-colors">Inicio</a>
+        <a href="{% url 'portafolio' %}" class="nav-link hover:text-black transition-colors">Portafolio</a>
+        <a href="{% url 'certificados' %}" class="nav-link hover:text-black transition-colors">
+            Certificados
+        </a>
+    </div>
+    <a href="{% url 'productos' %}"
+    class="px-4 py-2 border border-slate-200 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-slate-50 transition-colors">Productos</a>
+</div>
         </nav>
     </header>
 
@@ -111,162 +113,173 @@
                     <a href="https://linkedin.com" target="_blank"
                         class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all">
                         <i data-lucide="linkedin" class="w-5 h-5"></i>
+
                     </a>
                 </div>
+                <button onclick="openCVModal()"
+                    class="mt-6 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+                    Descargar CV
+                </button>
+
+
             </div>
         </div>
+        <button <!-- CONTENIDO -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
 
-        <!-- CONTENIDO -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <!-- RESUMEN -->
+                <div class="lg:col-span-12">
+                    <div class="bg-slate-50 p-8 md:p-10 rounded-3xl border border-slate-100">
+                        <h2 class="text-xs font-black uppercase tracking-[0.4em] text-slate-400 mb-6">Resumen
+                            Profesional
+                        </h2>
+                        <p class="text-xl md:text-2xl font-medium tracking-tight text-slate-800 leading-tight">
+                            Desarrollador apasionado por crear soluciones web innovadoras. Experto en el ecosistema
+                            <span class="text-black font-bold">Full Stack</span> con Django y Python. Comprometido con
+                            el
+                            código limpio y el aprendizaje constante.
+                        </p>
+                    </div>
+                </div>
 
-            <!-- RESUMEN -->
-            <div class="lg:col-span-12">
-                <div class="bg-slate-50 p-8 md:p-10 rounded-3xl border border-slate-100">
-                    <h2 class="text-xs font-black uppercase tracking-[0.4em] text-slate-400 mb-6">Resumen Profesional
-                    </h2>
-                    <p class="text-xl md:text-2xl font-medium tracking-tight text-slate-800 leading-tight">
-                        Desarrollador apasionado por crear soluciones web innovadoras. Experto en el ecosistema <span
-                            class="text-black font-bold">Full Stack</span> con Django y Python. Comprometido con el
-                        código limpio y el aprendizaje constante.
-                    </p>
+                <!-- COLUMNA IZQUIERDA: Experiencia y Educación -->
+                <div class="lg:col-span-7 space-y-16">
+                    <!-- EXPERIENCIA -->
+                    <section id="experiencia">
+                        <div class="flex items-center gap-4 mb-10">
+                            <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Experiencia</h2>
+                            <div class="h-px flex-grow bg-slate-100"></div>
+                        </div>
+
+                        <div class="space-y-12">
+                            <div class="relative pl-8 border-l-2 border-slate-100">
+                                <div class="absolute w-3 h-3 bg-black rounded-full -left-[7px] top-1.5"></div>
+                                <h3 class="text-xl font-bold tracking-tight">Desarrollador Web Jr.</h3>
+                                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mt-1 mb-4">Empresa
+                                    de alimentos
+                                    • 2023 - Presente</p>
+                                <p class="text-slate-600 leading-relaxed text-sm">
+                                    Desarrollo de aplicaciones web con Django y Python. Diseño de bases de datos
+                                    PostgreSQL.
+                                </p>
+                            </div>
+
+                            <div class="relative pl-8 border-l-2 border-slate-100">
+                                <div class="absolute w-3 h-3 bg-slate-200 rounded-full -left-[7px] top-1.5"></div>
+                                <h3 class="text-xl font-bold tracking-tight">Freelancer</h3>
+                                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mt-1 mb-4">
+                                    Independiente • 2024 - 2026</p>
+                                <p class="text-slate-600 leading-relaxed text-sm">
+                                    Desarrollo de sitios web personalizados. Mantenimiento, soporte técnico y asesoría
+                                    tecnológica a pequeños negocios locales.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- EDUCACIÓN -->
+                    <section id="educacion">
+                        <div class="flex items-center gap-4 mb-10">
+                            <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Educación</h2>
+                            <div class="h-px flex-grow bg-slate-100"></div>
+                        </div>
+
+                        <div class="space-y-8 text-sm">
+                            <div>
+                                <h3 class="font-bold text-lg tracking-tight">Ingeniería en Sistemas</h3>
+                                <p class="text-slate-500">Universidad laica de eloy alfaro de manabi • 2023 - 20xx</p>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg tracking-tight">Bootcamp Full Stack</h3>
+                                <p class="text-slate-500">Certificación Profesional • 2025</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- COLUMNA DERECHA: Habilidades e Idiomas -->
+                <div class="lg:col-span-5 space-y-16">
+                    <!-- HABILIDADES -->
+                    <section id="habilidades">
+                        <div class="flex items-center gap-4 mb-10">
+                            <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Habilidades</h2>
+                            <div class="h-px flex-grow bg-slate-100"></div>
+                        </div>
+
+                        <div class="space-y-8">
+                            <div>
+                                <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Backend
+                                </h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Python</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Django</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">PostgreSQL</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">REST
+                                        API</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Typerscript
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">
+                                    Frontend
+                                </h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">HTML5
+                                        / CSS3</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">JavaScript</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Tailwind</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">React</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">
+                                    Herramientas</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 bg-black text-white rounded-full text-[11px] font-bold">Git
+                                        /
+                                        GitHub</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Docker</span>
+                                    <span
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">VS
+                                        Code</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- IDIOMAS -->
+                    <section>
+                        <div class="flex items-center gap-4 mb-10">
+                            <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Idiomas</h2>
+                            <div class="h-px flex-grow bg-slate-100"></div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="p-4 border border-slate-100 rounded-2xl">
+                                <p class="font-bold">Español</p>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest">Nativo</p>
+                            </div>
+                            <div class="p-4 border border-slate-100 rounded-2xl">
+                                <p class="font-bold">Inglés</p>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest">B1 Intermedio</p>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </div>
-
-            <!-- COLUMNA IZQUIERDA: Experiencia y Educación -->
-            <div class="lg:col-span-7 space-y-16">
-                <!-- EXPERIENCIA -->
-                <section id="experiencia">
-                    <div class="flex items-center gap-4 mb-10">
-                        <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Experiencia</h2>
-                        <div class="h-px flex-grow bg-slate-100"></div>
-                    </div>
-
-                    <div class="space-y-12">
-                        <div class="relative pl-8 border-l-2 border-slate-100">
-                            <div class="absolute w-3 h-3 bg-black rounded-full -left-[7px] top-1.5"></div>
-                            <h3 class="text-xl font-bold tracking-tight">Desarrollador Web Jr.</h3>
-                            <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mt-1 mb-4">Empresa XYZ
-                                • 2023 - Presente</p>
-                            <p class="text-slate-600 leading-relaxed text-sm">
-                                Desarrollo de aplicaciones web con Django y Python. Diseño de bases de datos PostgreSQL.
-                                Integración de APIs REST y colaboración con Git.
-                            </p>
-                        </div>
-
-                        <div class="relative pl-8 border-l-2 border-slate-100">
-                            <div class="absolute w-3 h-3 bg-slate-200 rounded-full -left-[7px] top-1.5"></div>
-                            <h3 class="text-xl font-bold tracking-tight">Freelancer</h3>
-                            <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mt-1 mb-4">
-                                Independiente • 2022 - 2023</p>
-                            <p class="text-slate-600 leading-relaxed text-sm">
-                                Desarrollo de sitios web personalizados. Mantenimiento, soporte técnico y asesoría
-                                tecnológica a pequeños negocios locales.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- EDUCACIÓN -->
-                <section id="educacion">
-                    <div class="flex items-center gap-4 mb-10">
-                        <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Educación</h2>
-                        <div class="h-px flex-grow bg-slate-100"></div>
-                    </div>
-
-                    <div class="space-y-8 text-sm">
-                        <div>
-                            <h3 class="font-bold text-lg tracking-tight">Ingeniería en Sistemas</h3>
-                            <p class="text-slate-500">Universidad laica de eloy alfaro de manabi • 2023 - 20xx</p>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-lg tracking-tight">Bootcamp Full Stack</h3>
-                            <p class="text-slate-500">Certificación Profesional • 2025</p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- COLUMNA DERECHA: Habilidades e Idiomas -->
-            <div class="lg:col-span-5 space-y-16">
-                <!-- HABILIDADES -->
-                <section id="habilidades">
-                    <div class="flex items-center gap-4 mb-10">
-                        <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Habilidades</h2>
-                        <div class="h-px flex-grow bg-slate-100"></div>
-                    </div>
-
-                    <div class="space-y-8">
-                        <div>
-                            <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Backend
-                            </h4>
-                            <div class="flex flex-wrap gap-2">
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Python</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Django</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">PostgreSQL</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">REST
-                                    API</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Typerscript
-                                </span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Frontend
-                            </h4>
-                            <div class="flex flex-wrap gap-2">
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">HTML5
-                                    / CSS3</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">JavaScript</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Tailwind</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">React</span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">
-                                Herramientas</h4>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1.5 bg-black text-white rounded-full text-[11px] font-bold">Git /
-                                    GitHub</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">Docker</span>
-                                <span
-                                    class="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full text-[11px] font-bold">VS
-                                    Code</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- IDIOMAS -->
-                <section>
-                    <div class="flex items-center gap-4 mb-10">
-                        <h2 class="text-sm font-black uppercase tracking-[0.3em] text-black">Idiomas</h2>
-                        <div class="h-px flex-grow bg-slate-100"></div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4 text-sm">
-                        <div class="p-4 border border-slate-100 rounded-2xl">
-                            <p class="font-bold">Español</p>
-                            <p class="text-[10px] text-slate-400 uppercase tracking-widest">Nativo</p>
-                        </div>
-                        <div class="p-4 border border-slate-100 rounded-2xl">
-                            <p class="font-bold">Inglés</p>
-                            <p class="text-[10px] text-slate-400 uppercase tracking-widest">B1 Intermedio</p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </div>
     </main>
 
     <footer class="py-20 border-t border-slate-50 text-center">
@@ -274,10 +287,59 @@
             Sebastian &copy; 2026</p>
     </footer>
 
+   <!-- MODAL DESCARGA CV -->
+<div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+        <h3 class="mb-4 text-lg font-bold text-slate-900">¿Qué incluir en el PDF?</h3>
+
+        <form method="POST" action="{% url 'download_cv' %}">
+            {% csrf_token %}
+
+            <label class="mb-2 flex items-center gap-2">
+                <input type="checkbox" name="general" checked>
+                Información General
+            </label>
+
+            <label class="mb-2 flex items-center gap-2">
+                <input type="checkbox" name="formacion" checked>
+                Formación académica
+            </label>
+
+            <label class="mb-2 flex items-center gap-2">
+                <input type="checkbox" name="certificados" checked>
+                Certificados
+            </label>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeCVModal()" class="text-sm text-slate-500">
+                    Cancelar
+                </button>
+                <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white">
+                    Descargar PDF
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+    
+
     <script>
-        // Inicializar iconos
+        function openCVModal() {
+            const modal = document.getElementById("cvModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCVModal() {
+            const modal = document.getElementById("cvModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+    </script>
+
+    <script>
         lucide.createIcons();
     </script>
+
 </body>
 
 </html>
